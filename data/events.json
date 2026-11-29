@@ -1,22 +1,9 @@
 {
  "meta": {
-  "generated": "2026-11-28T16:10:24+00:00",
+  "generated": "2026-11-29T16:00:36+08:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
-  {
-   "date": "2026-11-21",
-   "title": "AI智能自動化實戰班–從Workflow到AI Agent",
-   "location": "新竹",
-   "credits": {},
-   "cat": "tech",
-   "src": "itri",
-   "online": false,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "時數 12 小時",
-   "url": "https://college.itri.org.tw/Lesson/LessonData/5C5A179C-EF31-48D8-A6D9-4772E6F3ECCF"
-  },
   {
    "date": "2026-11-23",
    "title": "115年度臨床醫事人員培訓計畫「護理職類導師研習營」",
