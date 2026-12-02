@@ -1,48 +1,9 @@
 {
  "meta": {
-  "generated": "2026-12-01T16:00:34+08:00",
+  "generated": "2026-12-02T04:27:30+00:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
-  {
-   "date": "2026-11-24",
-   "title": "115 年診所病人安全年度目標推廣課程(美醫場-第三場)-美醫診所感染管制知多少-實體報名",
-   "location": "米蘭時尚診所 台北館 B1會議廳（同步視訊）",
-   "credits": {},
-   "cat": "safety",
-   "src": "jct",
-   "online": true,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "醫策會教育訓練時數及公務人員繼續教育時數證明，醫策會教育訓練時數適用於「全民健康保險醫院總額品質保證保留款實施方案」；醫師、護理師 學分申請中",
-   "url": "https://attend.jct.org.tw/activity/event_news_detail.php?arg=%2F5SsNcwM4cGFu2m2XHYwJ1tzMegYj0QgqROk7%2BjJ7a5tvlRscx5M5uWfILHr"
-  },
-  {
-   "date": "2026-11-24",
-   "title": "115 年診所病人安全年度目標推廣課程(美醫場-第三場)-美醫診所感染管制知多少-視訊報名",
-   "location": "米蘭時尚診所 台北館 B1會議廳（同步視訊）",
-   "credits": {},
-   "cat": "safety",
-   "src": "jct",
-   "online": true,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "醫策會教育訓練時數及公務人員繼續教育時數證明，醫策會教育訓練時數適用於「全民健康保險醫院總額品質保證保留款實施方案」；醫師、護理師 學分申請中",
-   "url": "https://attend.jct.org.tw/activity/event_news_detail.php?arg=%2F5SsNcwM4cGFu2m2XHYwJ1tzMegYj0QgqROk7%2BjJ7a5tvlRscx5M5uWfILHr"
-  },
-  {
-   "date": "2026-11-24",
-   "title": "115年醫療品質學院進階實作課程-SPC指標分析以及判讀-115年醫療品質學院進階實作課程- SPC指標分析以及判讀",
-   "location": "IEAT會議中心 302會議室",
-   "credits": {},
-   "cat": "safety",
-   "src": "jct",
-   "online": false,
-   "ondemand": false,
-   "region": "tbd",
-   "ctext": "本課程提供醫策會教育訓練時數、公務人員繼續教育時數",
-   "url": "https://attend.jct.org.tw/activity/event_news_detail.php?arg=%2FM2qOMNZ58aFu2m2XHYwJ1tzMeoRj0QgqROk7%2BjJ7a5tvlRscx5M5uWfILHr"
-  },
   {
    "date": "2026-11-25",
    "title": "115年診所病人安全年度目標推廣課程（婦產場-第三場）-視訊報名-別讓異物留下來：產科處置中的清點、交班與病安防線",
