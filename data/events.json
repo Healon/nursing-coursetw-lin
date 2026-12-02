@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-12-02T04:27:30+00:00",
+  "generated": "2026-12-02T16:00:44+08:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
@@ -315,6 +315,19 @@
   },
   {
    "date": "2026-12-09",
+   "title": "116年提升醫院感染管制量能及人力品質獎勵計畫申請作業說明會-116年提升醫院感染管制量能及人力品質獎勵計畫申請作業說明會-中區場",
+   "location": "",
+   "credits": {},
+   "cat": "safety",
+   "src": "jct",
+   "online": false,
+   "ondemand": false,
+   "region": "central",
+   "ctext": "",
+   "url": "https://attend.jct.org.tw/activity/event_news_detail.php?arg=%2FJr4ZpRavJKFu2m2XHYwJ1tzMeUXj0QgqROk7%2BjJ7a5tvlRscx5M5uWfILHo"
+  },
+  {
+   "date": "2026-12-09",
    "title": "※Power BI 實務運用工作坊-初階班",
    "location": "亞東紀念醫院南棟十樓第二教室",
    "credits": {
@@ -360,6 +373,19 @@
   },
   {
    "date": "2026-12-10",
+   "title": "115年民眾參與病人安全教育訓練課程-視訊場-長輩用藥安全數位通",
+   "location": "報名後視訊連結於上課前一週提供",
+   "credits": {},
+   "cat": "tech",
+   "src": "jct",
+   "online": true,
+   "ondemand": false,
+   "region": "online",
+   "ctext": "醫策會教育訓練時數及公務人員繼續教育時數證明",
+   "url": "https://attend.jct.org.tw/activity/event_news_detail.php?arg=rJz7ZMBQ4JKFu2m2XHYwJ1tzMeUSj0QgqROk7%2BjJ7a5tvlRscx5M5uWfILHo"
+  },
+  {
+   "date": "2026-12-10",
    "title": "115年護理研究創新與數位教學成果發表暨頒獎典禮 -",
    "location": "臺中榮民總醫院研究大樓一樓",
    "credits": {
@@ -372,6 +398,45 @@
    "region": "central",
    "ctext": "",
    "url": "https://www.nurse.org.tw/publicUI/D/D101.aspx"
+  },
+  {
+   "date": "2026-12-10",
+   "title": "116年提升醫院感染管制量能及人力品質獎勵計畫申請作業說明會-116年提升醫院感染管制量能及人力品質獎勵計畫申請作業說明會-北區場",
+   "location": "",
+   "credits": {},
+   "cat": "safety",
+   "src": "jct",
+   "online": false,
+   "ondemand": false,
+   "region": "north",
+   "ctext": "",
+   "url": "https://attend.jct.org.tw/activity/event_news_detail.php?arg=%2FJr4ZpRavJKFu2m2XHYwJ1tzMeUXj0QgqROk7%2BjJ7a5tvlRscx5M5uWfILHo"
+  },
+  {
+   "date": "2026-12-10",
+   "title": "116年提升醫院感染管制量能及人力品質獎勵計畫申請作業說明會-116年提升醫院感染管制量能及人力品質獎勵計畫申請作業說明會-視訊場",
+   "location": "",
+   "credits": {},
+   "cat": "safety",
+   "src": "jct",
+   "online": true,
+   "ondemand": false,
+   "region": "online",
+   "ctext": "",
+   "url": "https://attend.jct.org.tw/activity/event_news_detail.php?arg=%2FJr4ZpRavJKFu2m2XHYwJ1tzMeUXj0QgqROk7%2BjJ7a5tvlRscx5M5uWfILHo"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "116年提升醫院感染管制量能及人力品質獎勵計畫申請作業說明會-116年提升醫院感染管制量能及人力品質獎勵計畫申請作業說明會-南區場",
+   "location": "",
+   "credits": {},
+   "cat": "safety",
+   "src": "jct",
+   "online": false,
+   "ondemand": false,
+   "region": "south",
+   "ctext": "",
+   "url": "https://attend.jct.org.tw/activity/event_news_detail.php?arg=%2Bs74OJMN58KFu2m2XHYwJ1tzMeUZj0QgqROk7%2BjJ7a5tvlRscx5M5uWfILHo"
   },
   {
    "date": "2026-12-11",
@@ -473,6 +538,19 @@
    "url": "https://college.itri.org.tw/Lesson/LessonData/58337D24-4991-4E86-804C-831952A336BB"
   },
   {
+   "date": "2026-12-15",
+   "title": "116年提升醫院感染管制量能及人力品質獎勵計畫申請作業說明會-116年提升醫院感染管制量能及人力品質獎勵計畫申請作業說明會-東區場",
+   "location": "",
+   "credits": {},
+   "cat": "safety",
+   "src": "jct",
+   "online": false,
+   "ondemand": false,
+   "region": "east",
+   "ctext": "",
+   "url": "https://attend.jct.org.tw/activity/event_news_detail.php?arg=qc7%2FN8ALs8iFu2m2XHYwJ1tzMeUWj0QgqROk7%2BjJ7a5tvlRscx5M5uWfILHo"
+  },
+  {
    "date": "2026-12-16",
    "title": "2026年提升正向病安文化(TPSC)分享會",
    "location": "",
@@ -517,6 +595,19 @@
   },
   {
    "date": "2026-12-17",
+   "title": "115年民眾參與病人安全教育訓練課程-視訊場-高齡就醫溝通與數位運用實務",
+   "location": "報名後視訊連結於上課前一週提供",
+   "credits": {},
+   "cat": "tech",
+   "src": "jct",
+   "online": true,
+   "ondemand": false,
+   "region": "online",
+   "ctext": "醫策會教育訓練時數及公務人員繼續教育時數證明",
+   "url": "https://attend.jct.org.tw/activity/event_news_detail.php?arg=%2Fc%2F7OMZQ48SFu2m2XHYwJ1tzMeUVj0QgqROk7%2BjJ7a5tvlRscx5M5uWfILHo"
+  },
+  {
+   "date": "2026-12-17",
    "title": "打造AI小幫手-用n8n實現流程自動化",
    "location": "台北",
    "credits": {},
@@ -527,6 +618,19 @@
    "region": "north",
    "ctext": "時數 6 小時",
    "url": "https://college.itri.org.tw/Lesson/LessonData/08156912-7B71-450B-9EC3-0ECCB6BD0259"
+  },
+  {
+   "date": "2026-12-18",
+   "title": "115年民眾參與病人安全教育訓練課程-視訊場-就醫環境隱形危機：跌倒風險辨識與預防",
+   "location": "報名後視訊連結於上課前一週提供",
+   "credits": {},
+   "cat": "safety",
+   "src": "jct",
+   "online": true,
+   "ondemand": false,
+   "region": "online",
+   "ctext": "醫策會教育訓練時數及公務人員繼續教育時數證明",
+   "url": "https://attend.jct.org.tw/activity/event_news_detail.php?arg=%2FJ6pNsBR58CFu2m2XHYwJ1tzMeUUj0QgqROk7%2BjJ7a5tvlRscx5M5uWfILHo"
   },
   {
    "date": "2026-12-18",
