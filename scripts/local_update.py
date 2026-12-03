@@ -1,4 +1,4 @@
-"""Purpose: 本機一鍵更新 —— 收雲端結果、匯入 twna 另存頁、補爬雲端被擋的 jct/tnpa、推送上線。
+"""Purpose: 本機一鍵更新 —— 收雲端結果、補爬雲端被擋的 jct/tnpa/twna（twna 另存頁為備援）、推送上線。
 Input:  預設零參數。--force 跳過「當日已成功」護欄；--no-push 只更新本機不推送（除錯用）。
 Output: data/*.json 與 index.html 更新、git commit＋push、macOS 桌面通知、繁中執行摘要。
 
@@ -9,7 +9,9 @@ Output: data/*.json 與 index.html 更新、git commit＋push、macOS 桌面通�
 為什麼需要本機跑（而不是全交給雲端）：
 - jct（醫策會）與 tnpa（專科護理師學會）會擋 GitHub Actions 的機房 IP
   （見 ~/.claude/rules/LESSONS.md L-2026-07-10-008），只有台灣住宅 IP 爬得到。
-- twna（台灣護理學會）robots 禁爬，靠維護者另存的頁面檔，而那些檔案只存在本機。
+- twna（台灣護理學會）2026-12-03 起改為本機自動抓取（設計文件 §14），只允許 Mac 住宅 IP；
+  每週一次（last_success 未滿 TWNA_FETCH_INTERVAL_DAYS 天不重抓）。下載資料夾若有維護者
+  另存的頁面（備援），本次改以 TWNA_FETCH_MODE=manual 重建、不發 twna 請求。
 
 錯誤可見性：每一步失敗都要 stderr＋桌面通知，禁止靜默；git pull 失敗立即中止
 （不在過期基底上工作，避免推送時打架）。排程時段刻意排在雲端每日更新（15:17）之後，
@@ -21,6 +23,7 @@ import argparse
 import datetime as dt
 import fcntl
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -28,12 +31,29 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts import twna_freshness, twna_watch
+from scripts.sources import select_source_codes
 
 ROOT = Path(__file__).resolve().parents[1]
 STATUS_PATH = ROOT / "data" / "status.json"
 TWNA_DATA_PATH = ROOT / "data" / "manual_twna.json"
 TWNA_DOWNLOAD_DIR = twna_watch.DOWNLOAD_DIR
-LOCAL_SOURCES = ("jct", "tnpa")
+# 本機補抓清單以 config.SOURCES 的 execution 為唯一依據（P1 集中化，不再寫死）：
+# enabled 且 execution=local 的來源都會被本機補抓；twna 有每週節奏與另存頁備援，另行處理。
+WEEKLY_SOURCE = "twna"
+
+
+def local_sources() -> tuple[str, ...]:
+    """config 中 enabled 且 execution=local 的來源（呼叫時讀取，改 config 即生效）。"""
+    return tuple(select_source_codes(profile="local"))
+
+
+def daily_local_sources() -> tuple[str, ...]:
+    """每日補抓的本機來源＝local 來源扣掉每週節奏的 twna（例：jct、tnpa）。"""
+    return tuple(code for code in local_sources() if code != WEEKLY_SOURCE)
+
+
+# twna 自動抓取頻率（設計文件 §2／§14：每週一次）；watchdog 窗為 8 天（check_freshness）。
+TWNA_FETCH_INTERVAL_DAYS = 7
 # 單實例鎖：儀表板背景觸發、launchd 16:00、手動一鍵可能同日多次或同時發生，
 # 同時只允許一份實例跑（另一份立即安靜退出），避免並發 git commit／寫 data 檔互相打架。
 LOCK_PATH = Path("/tmp/nursing-local-update.lock")
@@ -44,7 +64,8 @@ LOCK_PATH = Path("/tmp/nursing-local-update.lock")
 # 衍生產物若在 pull 前處於未提交狀態，雲端每日更新必定改到同一批檔，pull --ff-only 會拒絕
 # 覆蓋而每天失敗（2026-08-16 至 09-26 本機更新停擺 42 天即此，見 AC_local-update-deadlock.md）。
 SOURCE_DATA_PATHS = ("data/manual_twna.json",)
-DERIVED_PATHS = ("data/events.json", "data/status.json", "index.html")
+# status-history.json 是追加式趨勢紀錄：未提交的本機版本可丟棄（只少一天本機紀錄），比照衍生產物。
+DERIVED_PATHS = ("data/events.json", "data/status.json", "data/status-history.json", "index.html")
 # 自動更新允許變動的檔案。工作區若有這清單以外的髒檔，代表 Lin 可能改到一半，
 # 中止不碰，保護進行中的手動修改。
 DATA_PATHS = DERIVED_PATHS + SOURCE_DATA_PATHS
@@ -70,20 +91,43 @@ def dirty_derived(porcelain: str) -> list[str]:
     return [path for code, path in _porcelain_entries(porcelain) if path in DERIVED_PATHS and code != "??"]
 
 
-def sources_to_rebuild(local_fresh_today: bool, twna_changed: bool) -> list[str]:
+def sources_to_rebuild(local_fresh_today: bool, twna_changed: bool, twna_due: bool = False) -> list[str]:
     """決定本次要跑 update.py 的來源；純函式，供測試。
 
-    jct/tnpa 今天已成功就不重爬（爬蟲禮貌）；twna 只要原始資料有未提交變動就重建
-    （零網路請求，且衍生產物在同步時已還原，不重建就會漏掉這批課程）。
+    jct/tnpa 今天已成功就不重爬（爬蟲禮貌）；twna 到期（twna_fetch_due）就自動抓，
+    或原始資料有未提交變動（備援另存頁匯入）就重建，後者以 manual 模式零網路請求。
     """
-    codes = [] if local_fresh_today else list(LOCAL_SOURCES)
-    if twna_changed:
-        codes.append("twna")
+    codes = [] if local_fresh_today else list(daily_local_sources())
+    if (twna_changed or twna_due) and WEEKLY_SOURCE in local_sources():
+        codes.append(WEEKLY_SOURCE)
     return codes
 
 
-def sources_fresh_today(status_snapshot: dict, today_iso: str, codes=LOCAL_SOURCES) -> bool:
-    """jct 與 tnpa 是否「今天都已成功抓過」；是則不必重爬（爬蟲禮貌護欄）。純函式，供測試。"""
+def twna_fetch_due(status_snapshot: dict, today: dt.date, interval_days: int = TWNA_FETCH_INTERVAL_DAYS) -> bool:
+    """twna 是否該自動抓取：last_success 缺漏／無效／位於未來，或距今已達 interval_days 天。
+
+    失敗（error）與 0 筆（empty）都不刷新 last_success，所以會在隔天的排程再試一次
+    （每天最多一次，由單實例鎖與每日排程保證）。純函式，供測試。
+    """
+    value = status_snapshot.get("sources", {}).get("twna", {}).get("last_success", "")
+    try:
+        last_success = dt.date.fromisoformat(value)
+    except (TypeError, ValueError):
+        return True
+    if last_success > today:
+        return True
+    return (today - last_success).days >= interval_days
+
+
+def twna_fetch_mode(twna_changed: bool) -> str:
+    """有備援另存頁匯入（原始資料變動）時用 manual 模式重建，否則自動抓取。純函式，供測試。"""
+    return "manual" if twna_changed else "auto"
+
+
+def sources_fresh_today(status_snapshot: dict, today_iso: str, codes=None) -> bool:
+    """每日本機來源（預設 daily_local_sources()）是否「今天都已成功抓過」；是則不必重爬。純函式，供測試。"""
+    if codes is None:
+        codes = daily_local_sources()
     sources = status_snapshot.get("sources", {})
     return all(sources.get(c, {}).get("last_success", "") == today_iso for c in codes)
 
@@ -174,8 +218,8 @@ def acquire_single_instance_lock():
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="本機一鍵更新（jct/tnpa 補爬＋twna 匯入＋推送）")
-    ap.add_argument("--force", action="store_true", help="跳過「當日已成功」護欄，強制重爬 jct/tnpa")
+    ap = argparse.ArgumentParser(description="本機一鍵更新（jct/tnpa/twna 補爬＋推送）")
+    ap.add_argument("--force", action="store_true", help="跳過「當日已成功」與 twna 週期護欄，強制重爬 jct/tnpa/twna")
     ap.add_argument("--no-push", action="store_true", help="只更新本機，不 commit/push（除錯用）")
     args = ap.parse_args(argv)
 
@@ -217,15 +261,14 @@ def main(argv: list[str] | None = None) -> int:
             if TWNA_DATA_PATH.exists()
             else {}
         )
-        twna_note = twna_summary(
-            twna_hits,
-            twna_added,
-            twna_raw,
-            dt.datetime.now().astimezone(),
+        twna_note = (
+            twna_summary(twna_hits, twna_added, twna_raw, dt.datetime.now().astimezone())
+            if twna_hits
+            else "無備援另存頁"
         )
     except Exception as exc:  # noqa: BLE001 - operational boundary must notify instead of traceback
         return _fail("twna import", f"{type(exc).__name__}: {exc}"[:160])
-    print(f"[local-update] ✔ twna 另存頁：{twna_note}")
+    print(f"[local-update] ✔ twna 另存頁（備援）：{twna_note}")
 
     # 4. 決定要重建哪些來源：jct/tnpa 今天已成功就不重爬（--force 可強制）；
     #    twna 原始資料有未提交變動（本次匯入或先前遺留）就重建，把課程併進衍生產物
@@ -233,16 +276,26 @@ def main(argv: list[str] | None = None) -> int:
     snapshot = json.loads(STATUS_PATH.read_text(encoding="utf-8")) if STATUS_PATH.exists() else {}
     local_fresh = not args.force and sources_fresh_today(snapshot, today_iso)
     if local_fresh:
-        print(f"[local-update] ✔ jct/tnpa 今天（{today_iso}）已成功抓過，跳過重爬（--force 可強制）")
+        print(f"[local-update] ✔ {'/'.join(daily_local_sources())} 今天（{today_iso}）已成功抓過，跳過重爬（--force 可強制）")
     twna_status = _git("status", "--porcelain", "--", *SOURCE_DATA_PATHS)
     if twna_status.returncode != 0:
         return _fail("git 檢查", twna_status.stderr.strip()[:120])
-    codes = sources_to_rebuild(local_fresh, bool(twna_status.stdout.strip()))
+    twna_changed = bool(twna_status.stdout.strip())
+    twna_due = args.force or twna_fetch_due(snapshot, dt.date.fromisoformat(today_iso))
+    if not twna_due and not twna_changed:
+        print(f"[local-update] ✔ twna 未滿 {TWNA_FETCH_INTERVAL_DAYS} 天，本次不抓（--force 可強制）")
+    codes = sources_to_rebuild(local_fresh, twna_changed, twna_due)
     if codes:
-        print(f"[local-update] 更新來源：{'、'.join(codes)}（jct/tnpa 走台灣住宅 IP，twna 只讀本機資料）…")
+        env = dict(os.environ)
+        if "twna" in codes:
+            mode = twna_fetch_mode(twna_changed)
+            env["TWNA_FETCH_MODE"] = mode
+            twna_note += "；本次以另存頁資料重建" if mode == "manual" else "；本次自動抓取"
+        print(f"[local-update] 更新來源：{'、'.join(codes)}（走台灣住宅 IP）…")
         upd = subprocess.run(
             [sys.executable, str(ROOT / "scripts" / "update.py"), "--sources", ",".join(codes)],
             cwd=ROOT,
+            env=env,
         )
         if upd.returncode != 0:
             return _fail("update pipeline", f"exit {upd.returncode}")
@@ -262,7 +315,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     for step, cmd in [
-        ("git add", ["add", *DATA_PATHS]),
+        ("git add", ["add", *[p for p in DATA_PATHS if (ROOT / p).exists()]]),
         ("git commit", ["commit", "-m", "chore: local sources update (jct/tnpa/twna)"]),
     ]:
         r = _git(*cmd)
