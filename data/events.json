@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-12-03T16:00:48+08:00",
+  "generated": "2026-12-03T09:01:52+00:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
@@ -189,6 +189,19 @@
    "region": "north",
    "ctext": "",
    "url": "https://www.nurse.org.tw/publicUI/D/D101.aspx"
+  },
+  {
+   "date": "2026-12-04",
+   "title": "2026 智慧醫院全方位管理應用論壇",
+   "location": "台北南港展覽館 1 館 500 會議室",
+   "credits": {},
+   "cat": "tech",
+   "src": "ni",
+   "online": false,
+   "ondemand": false,
+   "region": "north",
+   "ctext": "",
+   "url": "https://www.ni.org.tw/v2/newsm_cload3.aspx?pidm=3556"
   },
   {
    "date": "2026-12-05",
@@ -1087,6 +1100,19 @@
    "url": "https://college.itri.org.tw/Lesson/LessonData/576654F3-CE1F-4372-89D1-CC6B3AB6A198"
   },
   {
+   "date": "2027-02-02",
+   "title": "116年度護理資訊進階系列課程 【護理資訊核心能力(NIC)與倫理規範(NIE)研討工作坊】",
+   "location": "國泰綜合醫院國泰人壽大樓 B1國際會議廳",
+   "credits": {},
+   "cat": "tech",
+   "src": "ni",
+   "online": false,
+   "ondemand": false,
+   "region": "north",
+   "ctext": "本課程申請護理人員繼續教育積分，可抵用本學會進階資訊護理師之積分認證 (無額外提供研習會證明書)。",
+   "url": "https://www.ni.org.tw/v2/newsm_cload3.aspx?pidm=3558"
+  },
+  {
    "date": "2027-02-16",
    "title": "Power Query 資料整合設計與自動化應用",
    "location": "台南",
@@ -1137,6 +1163,19 @@
    "region": "north",
    "ctext": "時數 12 小時",
    "url": "https://college.itri.org.tw/Lesson/LessonData/333FB80F-5CEE-43D4-8084-50725B6534A6"
+  },
+  {
+   "date": "2027-02-19",
+   "title": "116年度護理資訊進階系列課程【護理資訊核心能力(NIC)與倫理規範(NIE)研討工作坊】-2/19",
+   "location": "奇美醫療財團法人奇美醫院第五醫療大樓五樓552會議室",
+   "credits": {},
+   "cat": "tech",
+   "src": "ni",
+   "online": false,
+   "ondemand": false,
+   "region": "south",
+   "ctext": "本課程申請護理人員繼續教育積分，可抵用本學會進階資訊護理師之積分認證 (無額外提供研習會證明書)。",
+   "url": "https://www.ni.org.tw/v2/newsm_cload3.aspx?pidm=3559"
   },
   {
    "date": "2027-02-20",
