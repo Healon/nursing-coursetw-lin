@@ -1,48 +1,9 @@
 {
  "meta": {
-  "generated": "2026-12-02T16:00:44+08:00",
+  "generated": "2026-12-03T16:00:48+08:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
-  {
-   "date": "2026-11-25",
-   "title": "115年診所病人安全年度目標推廣課程（婦產場-第三場）-視訊報名-別讓異物留下來：產科處置中的清點、交班與病安防線",
-   "location": "",
-   "credits": {},
-   "cat": "safety",
-   "src": "jct",
-   "online": true,
-   "ondemand": false,
-   "region": "online",
-   "ctext": "醫策會教育訓練時數及公務人員繼續教育時數證明，醫策會教育訓練時數適用於「全民健康保險醫院總額品質保證保留款實施方案」；醫師、護理師、專科護理師、台灣婦產科醫學會、台灣周產期醫學會、助產 學分申請中",
-   "url": "https://attend.jct.org.tw/activity/event_news_detail.php?arg=qpn2YZZftZGFu2m2XHYwJ1tzMegXj0QgqROk7%2BjJ7a5tvlRscx5M5uWfILHr"
-  },
-  {
-   "date": "2026-11-25",
-   "title": "【全新改版】大型語言模型(LLM)應用開發實戰－平日班(第四梯)",
-   "location": "新竹",
-   "credits": {},
-   "cat": "tech",
-   "src": "itri",
-   "online": false,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "時數 18 小時",
-   "url": "https://college.itri.org.tw/Lesson/LessonData/A1DF1675-295E-4698-80FA-7325CFC71BC1"
-  },
-  {
-   "date": "2026-11-25",
-   "title": "駕馭AI簡報風格設計全攻略",
-   "location": "新竹",
-   "credits": {},
-   "cat": "tech",
-   "src": "itri",
-   "online": false,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "時數 6 小時",
-   "url": "https://college.itri.org.tw/Lesson/LessonData/ECCBF149-1E37-4C53-AF3F-26EB41FEF03A"
-  },
   {
    "date": "2026-11-26",
    "title": "115年數位醫療危害病人安全之相關風險管控課程-安全溝通：從資訊安全到病人安全",
