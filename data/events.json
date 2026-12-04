@@ -1,74 +1,9 @@
 {
  "meta": {
-  "generated": "2026-12-03T09:01:52+00:00",
+  "generated": "2026-12-04T16:00:45+08:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
-  {
-   "date": "2026-11-26",
-   "title": "115年數位醫療危害病人安全之相關風險管控課程-安全溝通：從資訊安全到病人安全",
-   "location": "報名後視訊連結於上課前一週提供",
-   "credits": {},
-   "cat": "tech",
-   "src": "jct",
-   "online": true,
-   "ondemand": false,
-   "region": "online",
-   "ctext": "醫策會教育訓練時數及公務人員繼續教育時數證明",
-   "url": "https://attend.jct.org.tw/activity/event_news_detail.php?arg=%2BJz5N8YLt5OFu2m2XHYwJ1tzMesSj0QgqROk7%2BjJ7a5tvlRscx5M5uWfILHr"
-  },
-  {
-   "date": "2026-11-26",
-   "title": "企業導入人工智慧工具：資安防禦架構與內部控制實務",
-   "location": "台南",
-   "credits": {},
-   "cat": "tech",
-   "src": "itri",
-   "online": false,
-   "ondemand": false,
-   "region": "south",
-   "ctext": "時數 6 小時",
-   "url": "https://college.itri.org.tw/Lesson/LessonData/1F27FC94-A1AB-432D-9650-E255C4A4A5FD"
-  },
-  {
-   "date": "2026-11-26",
-   "title": "企業導入人工智慧工具：資安防禦架構與內部控制實務(台中班)",
-   "location": "台中",
-   "credits": {},
-   "cat": "tech",
-   "src": "itri",
-   "online": false,
-   "ondemand": false,
-   "region": "central",
-   "ctext": "時數 6 小時",
-   "url": "https://college.itri.org.tw/Lesson/LessonData/1F27FC94-A1AB-432D-9650-E255C4A4A5FD"
-  },
-  {
-   "date": "2026-11-26",
-   "title": "企業導入人工智慧工具：資安防禦架構與內部控制實務(臺中班)",
-   "location": "台中",
-   "credits": {},
-   "cat": "tech",
-   "src": "itri",
-   "online": false,
-   "ondemand": false,
-   "region": "central",
-   "ctext": "時數 6 小時",
-   "url": "https://college.itri.org.tw/Lesson/LessonData/1F27FC94-A1AB-432D-9650-E255C4A4A5FD"
-  },
-  {
-   "date": "2026-11-26",
-   "title": "矽光子關鍵技術與產業布局：從光電元件、封裝與測試到系統整合",
-   "location": "新竹",
-   "credits": {},
-   "cat": "tech",
-   "src": "itri",
-   "online": false,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "時數 6 小時",
-   "url": "https://college.itri.org.tw/Lesson/LessonData/68A3934C-2987-4C64-9E83-C29CA9D75203"
-  },
   {
    "date": "2026-11-27",
    "title": "115年醫療品質學院實作課程-醫院內部稽核工作坊",
