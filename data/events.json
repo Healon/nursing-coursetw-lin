@@ -1,35 +1,9 @@
 {
  "meta": {
-  "generated": "2026-12-04T15:57:27+00:00",
+  "generated": "2026-12-05T16:00:41+08:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
-  {
-   "date": "2026-11-27",
-   "title": "115年醫療品質學院實作課程-醫院內部稽核工作坊",
-   "location": "醫策會701會議室",
-   "credits": {},
-   "cat": "safety",
-   "src": "jct",
-   "online": false,
-   "ondemand": false,
-   "region": "tbd",
-   "ctext": "本課程提供醫策會教育訓練時數、公務人員繼續教育時數",
-   "url": "https://attend.jct.org.tw/activity/event_news_detail.php?arg=rM73M5YJtZKFu2m2XHYwJ1tzMeoSj0QgqROk7%2BjJ7a5tvlRscx5M5uWfILHr"
-  },
-  {
-   "date": "2026-11-27",
-   "title": "從AI模型到決策-資料建模與決策優化實務案例訓練",
-   "location": "台北",
-   "credits": {},
-   "cat": "tech",
-   "src": "itri",
-   "online": false,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "時數 12 小時",
-   "url": "https://college.itri.org.tw/Lesson/LessonData/DB73EF5A-B667-4FB3-B787-40EFB89B6805"
-  },
   {
    "date": "2026-11-30",
    "title": "Claude 進階協作實戰班：打造可複製的 AI 工作法",
