@@ -97,6 +97,12 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.lin.twna-watch.plist
 
 2026-08-04 至 08-09 曾因 twna 停在 07-26 連紅六天，08-09 匯入後轉綠，下次時限 2026-08-17。
 
+## P2 監測與 0 筆判定（2026-12-03）
+
+- 0 筆時 status message 會區分「結構正常無資料」（站方真的沒課）與「可能網站改版或選擇器失效」；結構錨點不見直接記 error。目前 critical、psy、tnma、hospice 支援。
+- `live-parser-smoke` workflow（手動觸發）跑 `scripts/smoke_test.py --profile cloud`，只 parse 不寫資料，fixture 過期時亮紅，不擋發布。
+- changedetection.io 監測（`deploy/changedetection/`，待 Mac 部署）：cloud 來源列表頁變化 → `workflow_dispatch` 觸發 `update.yml`；`scripts/dispatch_guard.py` 保證排程與變化觸發合計每天最多一次。
+
 ## 修改 workflow 檔的前置條件
 
 `.github/workflows/` 底下的檔案需要 token 具備 `workflow` scope 才推得動，僅有 `repo` 會被 GitHub 拒絕（訊息為 `refusing to allow an OAuth App to create or update workflow ... without workflow scope`）。本機帳號已於 2026-08-09 執行 `gh auth refresh -h github.com -s workflow` 補上，此為永久性設定。

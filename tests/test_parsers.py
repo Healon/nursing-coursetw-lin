@@ -845,14 +845,18 @@ class TestJctSource:
 
 
 class TestTwnaSource:
-    """twna 手動維護來源（不連網）：讀 data/manual_twna.json 轉成事件清單。
+    """twna 備援模式（TWNA_FETCH_MODE=manual，不連網）：讀 data/manual_twna.json 轉成事件清單。
 
-    robots.txt 全站禁爬（見 scripts/sources/twna.py 檔頭），本專案不自動爬取，改由 Lin
-    手動編輯 JSON 或跑 scripts/import_twna_page.py 另存頁匯入器填入。這裡大多數測試用
-    monkeypatch 把 twna.DATA_PATH 換成 tmp_path 下的臨時檔，不觸碰真實的
-    data/manual_twna.json（2026-07-10 起已由另存頁匯入器填入初始資料，見
-    test_real_manual_data_fetch_returns_populated_events）。
+    2026-12-03 起 twna 預設為本機自動抓取（見 tests/test_twna_autofetch.py）；人工另存頁經
+    scripts/import_twna_page.py 匯入 JSON 的流程保留為備援，以 manual 模式讀取。這裡大多數
+    測試用 monkeypatch 把 twna.DATA_PATH 換成 tmp_path 下的臨時檔，不觸碰真實的
+    data/manual_twna.json（見 test_real_manual_data_fetch_returns_populated_events）。
     """
+
+    @pytest.fixture(autouse=True)
+    def _manual_mode(self, monkeypatch):
+        monkeypatch.setenv(twna.FETCH_MODE_ENV, "manual")
+        monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
 
     def test_empty_events_list_returns_empty(self, tmp_path, monkeypatch):
         # events 為空清單是合法狀態（不是解析失敗），registry 會標為 status=empty 誠實呈現。
