@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-12-06T16:00:37+08:00",
+  "generated": "2026-12-06T16:22:33+00:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
@@ -1124,6 +1124,19 @@
    "region": "south",
    "ctext": "時數 30 小時",
    "url": "https://college.itri.org.tw/Lesson/LessonData/451F0800-6F0C-46EA-9A30-23D2EEE05CEB"
+  },
+  {
+   "date": "2027-03-08",
+   "title": "Gemini Skill工作流程自動化實作",
+   "location": "台北",
+   "credits": {},
+   "cat": "tech",
+   "src": "itri",
+   "online": false,
+   "ondemand": false,
+   "region": "north",
+   "ctext": "時數 12 小時",
+   "url": "https://college.itri.org.tw/Lesson/LessonData/7A15454A-8CE6-4E72-B0CE-194719BCBE04"
   }
  ]
 }
