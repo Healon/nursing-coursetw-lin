@@ -1,35 +1,9 @@
 {
  "meta": {
-  "generated": "2026-12-07T20:45:58+00:00",
+  "generated": "2026-12-08T16:00:38+08:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
-  {
-   "date": "2026-11-30",
-   "title": "Claude 進階協作實戰班：打造可複製的 AI 工作法",
-   "location": "台北",
-   "credits": {},
-   "cat": "tech",
-   "src": "itri",
-   "online": false,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "時數 6 小時",
-   "url": "https://college.itri.org.tw/Lesson/LessonData/2E4734E3-E9E2-43CC-BD46-D2C237BCE1F5"
-  },
-  {
-   "date": "2026-11-30",
-   "title": "ISO/IEC 42001: 2023 人工智慧管理系統主導稽核員訓練課程(台北班)",
-   "location": "台北",
-   "credits": {},
-   "cat": "tech",
-   "src": "itri",
-   "online": false,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "時數 40 小時",
-   "url": "https://college.itri.org.tw/Lesson/LessonData/577571C9-8E7F-48CF-A988-80DFBF651CC7"
-  },
   {
    "date": "2026-12-01",
    "title": "115年醫療品質學院實作課程- Power BI資料視覺化工作坊-115年醫療品質學院實作課程-Power BI資料視覺化工作坊",
