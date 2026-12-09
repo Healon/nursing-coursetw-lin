@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-12-09T16:00:39+08:00",
+  "generated": "2026-12-09T22:26:17+00:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
@@ -1098,6 +1098,19 @@
    "region": "north",
    "ctext": "時數 12 小時",
    "url": "https://college.itri.org.tw/Lesson/LessonData/7A15454A-8CE6-4E72-B0CE-194719BCBE04"
+  },
+  {
+   "date": "2027-03-11",
+   "title": "Claude實戰班： 從自動化辦公到打造專屬AI工具",
+   "location": "新竹",
+   "credits": {},
+   "cat": "tech",
+   "src": "itri",
+   "online": false,
+   "ondemand": false,
+   "region": "north",
+   "ctext": "時數 6 小時",
+   "url": "https://college.itri.org.tw/Lesson/LessonData/2CE397A4-CB34-4821-9DF3-37C64DDDD3C1"
   }
  ]
 }
