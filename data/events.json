@@ -1,48 +1,9 @@
 {
  "meta": {
-  "generated": "2026-12-08T19:31:20+00:00",
+  "generated": "2026-12-09T16:00:39+08:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
-  {
-   "date": "2026-12-01",
-   "title": "115年醫療品質學院實作課程- Power BI資料視覺化工作坊-115年醫療品質學院實作課程-Power BI資料視覺化工作坊",
-   "location": "IEAT會議中心 1201會議室",
-   "credits": {},
-   "cat": "safety",
-   "src": "jct",
-   "online": false,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "本課程提供醫策會教育訓練時數、公務人員繼續教育時數",
-   "url": "https://attend.jct.org.tw/activity/event_news_detail.php?arg=%2FJusZc1dtsWFu2m2XHYwJ1tzMeoTj0QgqROk7%2BjJ7a5tvlRscx5M5uWfILHo"
-  },
-  {
-   "date": "2026-12-01",
-   "title": "AI × VBA Excel報表自動化實戰班",
-   "location": "台北",
-   "credits": {},
-   "cat": "tech",
-   "src": "itri",
-   "online": false,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "時數 6 小時",
-   "url": "https://college.itri.org.tw/Lesson/LessonData/E91DFEA0-F5EC-4304-81EE-FB73DC3677A6"
-  },
-  {
-   "date": "2026-12-01",
-   "title": "AI數據分析產業應用養成班(第8梯次)",
-   "location": "台北",
-   "credits": {},
-   "cat": "tech",
-   "src": "itri",
-   "online": false,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "時數 364 小時",
-   "url": "https://college.itri.org.tw/Lesson/LessonData/B5484C11-75DC-41A4-BAD7-95F8994FB14E"
-  },
   {
    "date": "2026-12-02",
    "title": "【線上直播】輔英科技大學護理學院國際學術專題講座",
@@ -656,6 +617,19 @@
    "region": "south",
    "ctext": "時數 234 小時",
    "url": "https://college.itri.org.tw/Lesson/LessonData/8E0CCAB8-F7D4-4DE6-8A78-C0D71F9AAF7E"
+  },
+  {
+   "date": "2026-12-23",
+   "title": "醫療科技與病人安全學習平台（ITPS）年終交流工作坊-「ITPS年終交流工作坊」",
+   "location": "醫策會701會議室",
+   "credits": {},
+   "cat": "tech",
+   "src": "jct",
+   "online": false,
+   "ondemand": false,
+   "region": "tbd",
+   "ctext": "本課程提供醫策會教育訓練時數、公務人員終身學習時數",
+   "url": "https://attend.jct.org.tw/activity/event_news_detail.php?arg=%2Fc72NJZe58iFu2m2XHYwJ1tzMeUYj0QgqROk7%2BjJ7a5tvlRscx5M5uWfILHo"
   },
   {
    "date": "2026-12-28",
