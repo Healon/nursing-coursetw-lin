@@ -1,39 +1,9 @@
 {
  "meta": {
-  "generated": "2026-12-09T22:26:17+00:00",
+  "generated": "2026-12-10T16:00:35+08:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
-  {
-   "date": "2026-12-02",
-   "title": "【線上直播】輔英科技大學護理學院國際學術專題講座",
-   "location": "線上直播課程",
-   "credits": {
-    "np": 3.6
-   },
-   "cat": "tech",
-   "src": "tnpa",
-   "online": true,
-   "ondemand": false,
-   "region": "online",
-   "ctext": "",
-   "url": "https://www.tnpa.org.tw/events/content.php?id=6292&pageno1&continue=Y"
-  },
-  {
-   "date": "2026-12-02",
-   "title": "腦血管疾病防治基金會25周年暨2026優秀護理人員表揚大會 -",
-   "location": "台大醫院國際會議中心401廳",
-   "credits": {
-    "pro": 1.8
-   },
-   "cat": "clinical",
-   "src": "nuna",
-   "online": false,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "",
-   "url": "https://www.nurse.org.tw/publicUI/D/D101.aspx"
-  },
   {
    "date": "2026-12-04",
    "title": "2026 智慧醫院全方位管理應用論壇",
