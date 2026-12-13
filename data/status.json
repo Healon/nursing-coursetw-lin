@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12T23:05:47+00:00",
+  "generated": "2026-12-13T16:00:32+08:00",
   "overall": "partial",
   "sources": {
     "nuna": {
@@ -45,10 +45,10 @@
       "message": ""
     },
     "jct": {
-      "status": "ok",
-      "count": 12,
+      "status": "error",
+      "count": 0,
       "last_success": "2026-12-12",
-      "message": ""
+      "message": "HTTPError: 500 Server Error: Internal Server Error for url: https://attend.jct.org.tw/activity/event_news_calendar.php"
     },
     "hospice": {
       "status": "empty",
@@ -64,8 +64,8 @@
     },
     "tnpa": {
       "status": "ok",
-      "count": 3,
-      "last_success": "2026-12-12",
+      "count": 1,
+      "last_success": "2026-12-13",
       "message": ""
     },
     "itri": {
