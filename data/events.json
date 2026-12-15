@@ -1,35 +1,9 @@
 {
  "meta": {
-  "generated": "2026-12-14T16:00:38+08:00",
+  "generated": "2026-12-15T03:36:53+00:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
-  {
-   "date": "2026-12-07",
-   "title": "【免費課程】線上線下(OMO)數據整合：AI Agent驅動服務業智慧轉型實戰班（臺北班）",
-   "location": "台北",
-   "credits": {},
-   "cat": "tech",
-   "src": "itri",
-   "online": true,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "時數 30 小時",
-   "url": "https://college.itri.org.tw/Lesson/LessonData/4665A6CA-82A0-4A6C-B2F7-28B2B11A6B9C"
-  },
-  {
-   "date": "2026-12-07",
-   "title": "知識圖譜實戰-語意搜尋與AI問答的關鍵技術",
-   "location": "台北",
-   "credits": {},
-   "cat": "tech",
-   "src": "itri",
-   "online": false,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "時數 12 小時",
-   "url": "https://college.itri.org.tw/Lesson/LessonData/B17001D2-11D1-44AC-B8E0-283F473C4163"
-  },
   {
    "date": "2026-12-08",
    "title": "AI Agent 職場實作班：ChatGPT打造專屬工作助理",
@@ -997,6 +971,19 @@
    "region": "north",
    "ctext": "時數 6 小時",
    "url": "https://college.itri.org.tw/Lesson/LessonData/E46BD64E-D239-4B13-837A-EE90AFA3CC0F"
+  },
+  {
+   "date": "2027-03-06",
+   "title": "流程架構應用與實作培訓班",
+   "location": "台北",
+   "credits": {},
+   "cat": "tech",
+   "src": "itri",
+   "online": false,
+   "ondemand": false,
+   "region": "north",
+   "ctext": "時數 18 小時",
+   "url": "https://college.itri.org.tw/Lesson/LessonData/0591B81C-9C23-4922-A924-A24A6AD10CFB"
   },
   {
    "date": "2027-03-08",

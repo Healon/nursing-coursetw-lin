@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-14T16:00:38+08:00",
+  "generated": "2026-12-15T03:36:53+00:00",
   "overall": "partial",
   "sources": {
     "nuna": {
-      "status": "ok",
-      "count": 25,
+      "status": "error",
+      "count": 0,
       "last_success": "2026-12-13",
-      "message": ""
+      "message": "ConnectTimeout: HTTPSConnectionPool(host='www.nurse.org.tw', port=443): Max retries exceeded with url: /publicUI/D/D101.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.nurse.org.tw', port=443) at 0x762746f97770>, 'Connection to www.nurse.org.tw timed out. (connect timeout=30)'))"
     },
     "critical": {
       "status": "empty",
@@ -23,7 +23,7 @@
     "tnna": {
       "status": "ok",
       "count": 10,
-      "last_success": "2026-12-13",
+      "last_success": "2026-12-15",
       "message": ""
     },
     "tnma": {
@@ -35,13 +35,13 @@
     "ni": {
       "status": "ok",
       "count": 10,
-      "last_success": "2026-12-13",
+      "last_success": "2026-12-15",
       "message": ""
     },
     "ahqroc": {
       "status": "ok",
       "count": 8,
-      "last_success": "2026-12-13",
+      "last_success": "2026-12-15",
       "message": ""
     },
     "jct": {
@@ -70,8 +70,8 @@
     },
     "itri": {
       "status": "ok",
-      "count": 52,
-      "last_success": "2026-12-13",
+      "count": 53,
+      "last_success": "2026-12-15",
       "message": ""
     }
   }
