@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-12-17T16:00:38+08:00",
+  "generated": "2026-12-17T14:21:05+00:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
@@ -952,6 +952,19 @@
    "region": "north",
    "ctext": "時數 24 小時",
    "url": "https://college.itri.org.tw/Lesson/LessonData/15284660-F94B-4E35-9B59-3FF96AD79C81"
+  },
+  {
+   "date": "2027-03-19",
+   "title": "生成式 AI 產品行銷與流程自動化實戰班",
+   "location": "台北",
+   "credits": {},
+   "cat": "tech",
+   "src": "itri",
+   "online": false,
+   "ondemand": false,
+   "region": "north",
+   "ctext": "時數 6 小時",
+   "url": "https://college.itri.org.tw/Lesson/LessonData/1A472C25-C85A-4BC3-99FA-9D5F3768DBAE"
   }
  ]
 }
