@@ -1,54 +1,9 @@
 {
  "meta": {
-  "generated": "2026-12-19T13:14:41+00:00",
+  "generated": "2026-12-20T16:00:27+08:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
-  {
-   "date": "2026-12-12",
-   "title": "※FOCUS-PDCA品管工具實務運用工作坊-南部場",
-   "location": "高雄榮民總醫院 高齡醫學大樓 B1 第十一會議室",
-   "credits": {
-    "quality": 8
-   },
-   "cat": "other",
-   "src": "ahqroc",
-   "online": false,
-   "ondemand": false,
-   "region": "south",
-   "ctext": "",
-   "url": "https://www.ahqroc.org.tw/ClassDetail.aspx?sid=A-20261212"
-  },
-  {
-   "date": "2026-12-12",
-   "title": "實際操作學員報名處-【實體】專科護理師場【從腫脹到線條：淋巴繃帶加壓治療工作坊】",
-   "location": "台北南港展覽館二館702會議室",
-   "credits": {
-    "np": 2.7
-   },
-   "cat": "clinical",
-   "src": "tnpa",
-   "online": false,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "",
-   "url": "https://www.tnpa.org.tw/events/content.php?id=6254&pageno1&continue=Y"
-  },
-  {
-   "date": "2026-12-12",
-   "title": "觀摩學員報名處-【實體】專科護理師場【從腫脹到線條：淋巴繃帶加壓治療工作坊】",
-   "location": "台北南港展覽館二館702會議室",
-   "credits": {
-    "np": 2.7
-   },
-   "cat": "clinical",
-   "src": "tnpa",
-   "online": false,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "",
-   "url": "https://www.tnpa.org.tw/events/content.php?id=6255&pageno1&continue=Y"
-  },
   {
    "date": "2026-12-14",
    "title": "115年醫療品質學院進階實作課程-根本原因分析（RCA 2.0／HFACS）高階分析師培訓班",
