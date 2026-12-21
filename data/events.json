@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-12-21T16:00:31+08:00",
+  "generated": "2026-12-21T16:51:59+00:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
@@ -594,6 +594,19 @@
   },
   {
    "date": "2027-01-20",
+   "title": "⭐地端LLM部署與應用程式開發實務",
+   "location": "台南",
+   "credits": {},
+   "cat": "tech",
+   "src": "itri",
+   "online": false,
+   "ondemand": false,
+   "region": "south",
+   "ctext": "時數 18 小時",
+   "url": "https://college.itri.org.tw/Lesson/LessonData/E758BCCB-07A2-423C-BBAD-DCF8DE670197"
+  },
+  {
+   "date": "2027-01-20",
    "title": "地端LLM部署與應用程式開發實務",
    "location": "台南",
    "credits": {},
@@ -604,6 +617,19 @@
    "region": "south",
    "ctext": "時數 18 小時",
    "url": "https://college.itri.org.tw/Lesson/LessonData/E758BCCB-07A2-423C-BBAD-DCF8DE670197"
+  },
+  {
+   "date": "2027-01-22",
+   "title": "⭐生成式 AI 程式開發 與 Vibe Coding 實務",
+   "location": "台北",
+   "credits": {},
+   "cat": "tech",
+   "src": "itri",
+   "online": false,
+   "ondemand": false,
+   "region": "north",
+   "ctext": "時數 6 小時",
+   "url": "https://college.itri.org.tw/Lesson/LessonData/5CE47019-817B-487E-A1BC-8DC242E82264"
   },
   {
    "date": "2027-01-22",
@@ -632,8 +658,34 @@
    "url": "https://college.itri.org.tw/Lesson/LessonData/8A735844-981D-4382-A865-21C44452A19E"
   },
   {
+   "date": "2027-01-25",
+   "title": "⭐Vibe Coding Web 應用系統開發實務班",
+   "location": "台北",
+   "credits": {},
+   "cat": "tech",
+   "src": "itri",
+   "online": false,
+   "ondemand": false,
+   "region": "north",
+   "ctext": "時數 18 小時",
+   "url": "https://college.itri.org.tw/Lesson/LessonData/8A735844-981D-4382-A865-21C44452A19E"
+  },
+  {
    "date": "2027-01-27",
    "title": "AI工具輕鬆入門：提升職場效率與決策力-直播班",
+   "location": "數位直播",
+   "credits": {},
+   "cat": "tech",
+   "src": "itri",
+   "online": true,
+   "ondemand": false,
+   "region": "online",
+   "ctext": "時數 6 小時",
+   "url": "https://college.itri.org.tw/Lesson/LessonData/576654F3-CE1F-4372-89D1-CC6B3AB6A198"
+  },
+  {
+   "date": "2027-01-27",
+   "title": "⭐AI工具輕鬆入門：提升職場效率與決策力-直播班",
    "location": "數位直播",
    "credits": {},
    "cat": "tech",
@@ -673,6 +725,32 @@
   {
    "date": "2027-02-16",
    "title": "Vibe Coding × AI輔助資料分析-入門實作班(第二梯)",
+   "location": "新竹",
+   "credits": {},
+   "cat": "tech",
+   "src": "itri",
+   "online": false,
+   "ondemand": false,
+   "region": "north",
+   "ctext": "時數 12 小時",
+   "url": "https://college.itri.org.tw/Lesson/LessonData/CB8DB410-9679-44C7-8555-C1E131F64C8E"
+  },
+  {
+   "date": "2027-02-16",
+   "title": "⭐Power Query 資料整合設計與自動化應用",
+   "location": "台南",
+   "credits": {},
+   "cat": "tech",
+   "src": "itri",
+   "online": false,
+   "ondemand": false,
+   "region": "south",
+   "ctext": "時數 7 小時",
+   "url": "https://college.itri.org.tw/Lesson/LessonData/699691F6-43A1-4907-A504-18D39EF4D7D0"
+  },
+  {
+   "date": "2027-02-16",
+   "title": "⭐Vibe Coding × AI輔助資料分析-入門實作班(第二梯)",
    "location": "新竹",
    "credits": {},
    "cat": "tech",
@@ -838,6 +916,32 @@
    "region": "north",
    "ctext": "時數 6 小時",
    "url": "https://college.itri.org.tw/Lesson/LessonData/1A472C25-C85A-4BC3-99FA-9D5F3768DBAE"
+  },
+  {
+   "date": "2027-03-23",
+   "title": "Gemini × NotebookLM： 打造你的AI工作流程",
+   "location": "台北",
+   "credits": {},
+   "cat": "tech",
+   "src": "itri",
+   "online": false,
+   "ondemand": false,
+   "region": "north",
+   "ctext": "時數 6 小時",
+   "url": "https://college.itri.org.tw/Lesson/LessonData/44F88E72-0B66-44CA-A17D-816FBACBFFB4"
+  },
+  {
+   "date": "2027-03-23",
+   "title": "【免費課程】情境式員工訓練及輔導：智慧零售店長實戰班-台北班",
+   "location": "台北",
+   "credits": {},
+   "cat": "tech",
+   "src": "itri",
+   "online": false,
+   "ondemand": false,
+   "region": "north",
+   "ctext": "時數 30 小時",
+   "url": "https://college.itri.org.tw/Lesson/LessonData/70E1CFD6-351C-46EB-A702-A760C55C2129"
   }
  ]
 }
