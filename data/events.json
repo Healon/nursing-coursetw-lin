@@ -1,35 +1,9 @@
 {
  "meta": {
-  "generated": "2026-12-21T16:51:59+00:00",
+  "generated": "2026-12-22T16:00:30+08:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
-  {
-   "date": "2026-12-14",
-   "title": "115年醫療品質學院進階實作課程-根本原因分析（RCA 2.0／HFACS）高階分析師培訓班",
-   "location": "",
-   "credits": {},
-   "cat": "safety",
-   "src": "jct",
-   "online": false,
-   "ondemand": false,
-   "region": "tbd",
-   "ctext": "本課程提供醫策會教育訓練時數、公務人力繼續教育時數",
-   "url": "https://attend.jct.org.tw/activity/event_news_detail.php?arg=%2Bsn4ZcVbvMaFu2m2XHYwJ1tzMeoQj0QgqROk7%2BjJ7a5tvlRscx5M5uWfILHo"
-  },
-  {
-   "date": "2026-12-14",
-   "title": "從先驗知識到高風險決策建模-貝氏機器學習與不確定性量化實作",
-   "location": "台北",
-   "credits": {},
-   "cat": "tech",
-   "src": "itri",
-   "online": false,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "時數 12 小時",
-   "url": "https://college.itri.org.tw/Lesson/LessonData/58337D24-4991-4E86-804C-831952A336BB"
-  },
   {
    "date": "2026-12-15",
    "title": "116年提升醫院感染管制量能及人力品質獎勵計畫申請作業說明會-116年提升醫院感染管制量能及人力品質獎勵計畫申請作業說明會-東區場",
