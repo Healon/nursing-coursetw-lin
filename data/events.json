@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-12-24T16:00:24+08:00",
+  "generated": "2026-12-24T14:50:40+00:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
@@ -210,6 +210,21 @@
    "region": "south",
    "ctext": "時數 234 小時",
    "url": "https://college.itri.org.tw/Lesson/LessonData/8E0CCAB8-F7D4-4DE6-8A78-C0D71F9AAF7E"
+  },
+  {
+   "date": "2026-12-23",
+   "title": "※全人醫療與醫病溝通",
+   "location": "彰化基督教總院二期十一樓連瑪玉學術講堂",
+   "credits": {
+    "quality": 0.5
+   },
+   "cat": "admin",
+   "src": "ahqroc",
+   "online": false,
+   "ondemand": false,
+   "region": "central",
+   "ctext": "",
+   "url": "https://www.ahqroc.org.tw/ClassDetail.aspx?sid=B-20261223"
   },
   {
    "date": "2026-12-23",
