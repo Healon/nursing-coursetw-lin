@@ -1,52 +1,9 @@
 {
  "meta": {
-  "generated": "2026-12-23T14:53:13+00:00",
+  "generated": "2026-12-24T16:00:24+08:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
-  {
-   "date": "2026-12-16",
-   "title": "2026年提升正向病安文化(TPSC)分享會",
-   "location": "",
-   "credits": {},
-   "cat": "safety",
-   "src": "jct",
-   "online": false,
-   "ondemand": false,
-   "region": "tbd",
-   "ctext": "醫策會教育訓練時數、公務人員繼續教育時數6小時，並適用「全民健康保險醫院總額品質保證保留款實施方案」",
-   "url": "https://attend.jct.org.tw/activity/event_news_detail.php?arg=rM3%2BZZEKsMWFu2m2XHYwJ1tzMeURj0QgqROk7%2BjJ7a5tvlRscx5M5uWfILHo"
-  },
-  {
-   "date": "2026-12-16",
-   "title": "※Power BI 實務運用工作坊-中階班",
-   "location": "亞東紀念醫院南棟十樓第二教室",
-   "credits": {
-    "quality": 7
-   },
-   "cat": "other",
-   "src": "ahqroc",
-   "online": false,
-   "ondemand": false,
-   "region": "tbd",
-   "ctext": "",
-   "url": "https://www.ahqroc.org.tw/ClassDetail.aspx?sid=A-20261216"
-  },
-  {
-   "date": "2026-12-16",
-   "title": "【線上社團課程】NPower專注力社群-空白與點線間，找回內在的寧靜",
-   "location": "ZOOM線上會議室",
-   "credits": {
-    "np": 0.6
-   },
-   "cat": "other",
-   "src": "tnpa",
-   "online": true,
-   "ondemand": false,
-   "region": "online",
-   "ctext": "",
-   "url": "https://www.tnpa.org.tw/events/content.php?id=6294&pageno1&continue=Y"
-  },
   {
    "date": "2026-12-17",
    "title": "115年民眾參與病人安全教育訓練課程-視訊場-高齡就醫溝通與數位運用實務",
