@@ -1,35 +1,9 @@
 {
  "meta": {
-  "generated": "2026-12-24T14:50:40+00:00",
+  "generated": "2026-12-25T16:00:22+08:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
-  {
-   "date": "2026-12-17",
-   "title": "115年民眾參與病人安全教育訓練課程-視訊場-高齡就醫溝通與數位運用實務",
-   "location": "報名後視訊連結於上課前一週提供",
-   "credits": {},
-   "cat": "tech",
-   "src": "jct",
-   "online": true,
-   "ondemand": false,
-   "region": "online",
-   "ctext": "醫策會教育訓練時數及公務人員繼續教育時數證明",
-   "url": "https://attend.jct.org.tw/activity/event_news_detail.php?arg=%2Fc%2F7OMZQ48SFu2m2XHYwJ1tzMeUVj0QgqROk7%2BjJ7a5tvlRscx5M5uWfILHo"
-  },
-  {
-   "date": "2026-12-17",
-   "title": "打造AI小幫手-用n8n實現流程自動化",
-   "location": "台北",
-   "credits": {},
-   "cat": "tech",
-   "src": "itri",
-   "online": false,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "時數 6 小時",
-   "url": "https://college.itri.org.tw/Lesson/LessonData/08156912-7B71-450B-9EC3-0ECCB6BD0259"
-  },
   {
    "date": "2026-12-18",
    "title": "115年民眾參與病人安全教育訓練課程-視訊場-就醫環境隱形危機：跌倒風險辨識與預防",
