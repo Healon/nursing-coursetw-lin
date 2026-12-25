@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-25T16:00:22+08:00",
+  "generated": "2026-12-25T14:46:28+00:00",
   "overall": "partial",
   "sources": {
     "nuna": {
       "status": "ok",
       "count": 25,
-      "last_success": "2026-12-24",
+      "last_success": "2026-12-25",
       "message": ""
     },
     "critical": {
@@ -23,7 +23,7 @@
     "tnna": {
       "status": "ok",
       "count": 10,
-      "last_success": "2026-12-24",
+      "last_success": "2026-12-25",
       "message": ""
     },
     "tnma": {
@@ -35,13 +35,13 @@
     "ni": {
       "status": "ok",
       "count": 10,
-      "last_success": "2026-12-24",
+      "last_success": "2026-12-25",
       "message": ""
     },
     "ahqroc": {
       "status": "ok",
       "count": 8,
-      "last_success": "2026-12-24",
+      "last_success": "2026-12-25",
       "message": ""
     },
     "jct": {
@@ -70,8 +70,8 @@
     },
     "itri": {
       "status": "ok",
-      "count": 56,
-      "last_success": "2026-12-24",
+      "count": 55,
+      "last_success": "2026-12-25",
       "message": ""
     }
   }
