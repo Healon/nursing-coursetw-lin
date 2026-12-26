@@ -1,10 +1,10 @@
-"""TWNA 人工另存頁的固定收件匣契約；全部離線。"""
+"""TWNA 人工另存頁（備援）的固定收件匣契約；全部離線。twna reminder 已於 2026-12-03 退役。"""
 from __future__ import annotations
 
 import plistlib
 from pathlib import Path
 
-from scripts import local_update, twna_reminder, twna_watch
+from scripts import local_update, twna_watch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,7 +14,6 @@ WATCH_PLIST = ROOT / "scripts" / "launchd" / "com.lin.twna-watch.plist"
 
 def test_all_twna_ingress_paths_use_project_download_folder():
     assert twna_watch.DOWNLOAD_DIR == EXPECTED
-    assert twna_reminder.DOWNLOADS == EXPECTED
     assert local_update.TWNA_DOWNLOAD_DIR == EXPECTED
 
 

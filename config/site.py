@@ -92,7 +92,10 @@ REGIONS = {
 #   label:   顯示名稱（pill 與頁尾統計用）
 #   url:     活動列表頁（必須是公開、免登入的頁面）
 #   enabled: 是否納入「無參數執行 update.py」的自動更新
-#   execution: 執行位置（cloud＝GitHub Actions；local＝住宅 IP；manual＝只讀人工匯入資料）
+#   execution: 執行位置（cloud＝GitHub Actions；local＝住宅 IP；manual＝只讀人工匯入資料）。
+#              這是唯一依據：update.py --profile、local_update.py 補抓清單、check_freshness.py
+#              watchdog 監看清單都從這裡推導，改一處即全部生效。
+#   freshness_max_age_days: （選填，local 來源）watchdog 新鮮窗天數，未設用每日預設 2 天
 #   note:    維護備註（例如「需會員登入，不爬，改人工維護」）
 # 每個要爬的 code 必須在 scripts/sources/<code>.py 有對應模組（實作 fetch()）。
 # 需要登入才看得到活動的網站：不要爬，enabled 設 False 並在 note 註明。
@@ -117,7 +120,9 @@ SOURCES = {
         "url": "https://www.taccn.org.tw/activity/list/2",
         "enabled": True,
         "execution": "cloud",
-        "note": "已驗證可抓（2026-07-10 實測列表頁 10 筆，逐筆進入詳情頁取日期與積分，免登入）。官方全名依詳情頁頁尾核實。",
+        "note": "已驗證可抓（2026-07-10 實測列表頁 10 筆，逐筆進入詳情頁取日期與積分，免登入）。官方全名依詳情頁頁尾核實。"
+        "2026-12-03 P2 live 判定：11-20 起 0 筆是真的沒課（版型未變，月曆與報名中活動容器皆空），parser 改 Scrapling＋結構錨點，"
+        "status 會註明「結構正常無資料」；超過 12 筆詳情上限時捨棄筆數寫進 status message。",
     },
     # ---- 以下為 2026-07-10 偵察後登錄、待逐波實作的來源（enabled=False 起步）----
     "psy": {
@@ -125,7 +130,9 @@ SOURCES = {
         "url": "https://www.psynurse.org.tw/news.aspx",
         "enabled": True,
         "execution": "cloud",
-        "note": "已驗證可抓（2026-07-10 實測消息公告頁 10 則中 2 則為研習會，免登入，標題含民國日期用 base.roc_date_to_iso 換算；無積分欄）。",
+        "note": "已驗證可抓（2026-07-10 實測消息公告頁 10 則中 2 則為研習會，免登入，標題含民國日期用 base.roc_date_to_iso 換算；無積分欄）。"
+        "2026-12-03 P2：08-06 起 0 筆，依 status 歷史（研習公告在辦理日當天撤下，筆數 2→1→0）推定為沒有新研習公告；"
+        "雲端 VM 連不上未能 live 驗收，待 Mac 跑 scripts/smoke_test.py --sources psy 確認。",
     },
     "tnna": {
         "label": "臺灣腎臟護理學會",
@@ -140,7 +147,9 @@ SOURCES = {
         "url": "https://www.tnma100.org.tw/training/training02.asp",
         "enabled": True,
         "execution": "cloud",
-        "note": "已驗證可抓（2026-07-10 實測表格 50 列，標題＋西元日期＋地點，免登入）。詳情多為 PDF/XLS/DOCX 簡章，v1 不解析附件內容，只取第一個附件連結當 url；/training/ 目錄本身 403 不直接打。",
+        "note": "已驗證可抓（2026-07-10 實測表格 50 列，標題＋西元日期＋地點，免登入）。詳情多為 PDF/XLS/DOCX 簡章，v1 不解析附件內容，只取第一個附件連結當 url；/training/ 目錄本身 403 不直接打。"
+        "2026-12-03 P2：08-20 起 HTTP 200 但 50→0 筆（一夜歸零，疑似改版／選擇器失效）；parser 改 Scrapling＋表頭對欄，"
+        "表頭不見改記 error。雲端 VM 連線逾時未能 live 驗收，待 Mac 跑 scripts/smoke_test.py --sources tnma 確認。",
     },
     "ni": {
         "label": "台灣護理資訊學會",
@@ -185,17 +194,23 @@ SOURCES = {
         "note": "已驗證可抓（2026-07-10 實測 5 筆；URL 由 Lin 提供，?integrationProperty=1 為必要參數，"
         "帶參數為伺服器渲染表格非 JS 空殼；robots.txt 404 視為未限制）。下載層用 base.download_curl"
         "（系統信任清單驗證憑證）：此站憑證鏈的 TWCA 老式根憑證會被 requests/OpenSSL 嚴格驗證拒收，"
-        "curl 驗證可過且同樣完整驗證，刻意不用 verify=False（診斷詳見 base.download_curl docstring）。",
+        "curl 驗證可過且同樣完整驗證，刻意不用 verify=False（診斷詳見 base.download_curl docstring）。"
+        "2026-12-03 P2 live 判定：11-16 起 0 筆是真的沒課（totalNum=0、表格回「無數據」），parser 改 Scrapling＋結構錨點。",
     },
     "twna": {
         "label": "台灣護理學會",
         "url": "https://www.twna.org.tw/",
         "enabled": True,
-        "execution": "manual",
-        "note": "手動維護＋另存頁匯入器（robots 全站禁爬不自動抓，2026-07-10 實測"
-        "act.e-twna.org.tw/robots.txt 為「User-agent: * / Disallow: /」）。初始資料"
-        "2026-07-10 由偵察期快取頁匯入（42 筆）；日後更新：瀏覽器另存課程頁後跑"
-        "scripts/import_twna_page.py，SOP 見 README。",
+        "execution": "local",
+        # watchdog 新鮮窗（天，以 last_success 計）：本來源每週抓一次，窗＝7＋1 天寬限。
+        # 未設此欄的 local 來源用 check_freshness 的每日預設窗（2 天）。
+        "freshness_max_age_days": 8,
+        "note": "本機自動抓取（2026-12-03 Lin 決策，設計文件修訂記錄與 §14）：只由 Mac 住宅 IP 經"
+        "scripts/local_update.py 抓課程列表頁 ActClass_List.aspx，表明身分 UA＋1–2.5 秒延遲，"
+        "每週一次、同日成功不重抓；GitHub Actions 環境下 fetch() 拒絕發請求。robots.txt "
+        "2026-07-10 實測為「User-agent: * / Disallow: /」，自動抓取為維護者決策。"
+        "備援：瀏覽器另存課程頁後跑 scripts/import_twna_page.py，並以 TWNA_FETCH_MODE=manual "
+        "改讀 data/manual_twna.json（local_update 偵測到匯入時自動切換）。",
     },
     "tnpa": {
         "label": "台灣專科護理師學會",
@@ -219,9 +234,9 @@ SOURCES = {
         " L-2026-07-10-007），curl 系統信任清單驗證可過，禁止 verify=False。開課日期「進行中」"
         "的雲端教室自學課不收錄（比照 jct 2026-07-10 Lin 指示：僅收排定場次）；無護理積分"
         "（credits 留空），時數存 ctext；類別固定 tech（本來源即 AI 分類）。⚠️ 首次雲端排程"
-        "跑完需核對是否被機房 IP 擋（LESSONS L-2026-07-10-008）；被擋要改三處（缺一即靜默停更）："
-        "本欄 execution 改 local＋scripts/local_update.py 與 scripts/check_freshness.py 兩處的"
-        " LOCAL_SOURCES 加 itri（皆為寫死清單，不吃 config）。",
+        "跑完需核對是否被機房 IP 擋（LESSONS L-2026-07-10-008）；被擋只要把本欄 execution 改 local"
+        "（2026-12-03 P1 起 scripts/local_update.py 與 scripts/check_freshness.py 都以 config 的"
+        " execution 為唯一依據，不再各自寫死 LOCAL_SOURCES），改完即自動進入本機每日補抓與 watchdog 監看。",
     },
 }
 
@@ -230,6 +245,10 @@ SCRAPE = {
     "keep_past_days": 7,  # 已結束活動保留天數（方便回看上週）
     "delay_s": [1.0, 2.5],  # 對外請求之間的隨機延遲秒數範圍（爬蟲禮貌，勿調低於 1 秒）
     "timeout_s": 30,
+    # 暫時性失敗重試（P1）：只對 timeout／連線失敗／HTTP 5xx 重試，4xx 不重試（那是「不給抓」不是「暫時壞」）。
+    # retries＝額外重試次數（總請求數＝1＋retries），退避秒數＝retry_backoff_s × 2^(第幾次重試−1)。
+    "retries": 2,
+    "retry_backoff_s": 5.0,
     # contact 讓來源網站管理者需要時找得到人（用 repo URL，不放個人 email）
     "user_agent": "society-events-aggregator/1.0 (personal non-commercial aggregator; contact: https://github.com/Healon/nursing-coursetw-lin)",
 }

@@ -1,0 +1,26 @@
+# changedetection.io 自架監測（優化方案 P2-1）。部署位置：Mac（住宅 IP），見同目錄 README.md。
+# 只用 requests 型抓取（不裝 Playwright／瀏覽器容器）：被監測的 11 個列表頁皆為伺服器渲染，
+# 且合規邊界禁止偽裝瀏覽器指紋；User-Agent 由 provision.py 逐筆設成本專案表明身分的 UA。
+services:
+  changedetection:
+    # 版本釘死（2026-12-03 Docker Hub 最新正式版 0.71.1）；升級前先看 release notes 再改這行
+    image: ghcr.io/dgtlmoon/changedetection.io:0.71.1
+    container_name: nursing-changedetection
+    hostname: changedetection
+    restart: unless-stopped
+    volumes:
+      - changedetection-data:/datastore
+    environment:
+      # 只在本機回圈位址開放 UI／API（不對外）；要從其他裝置看請改用 SSH tunnel，不要開 0.0.0.0
+      - PORT=5000
+      - LOGGER_LEVEL=INFO
+      # 通知內文中的「查看」連結用
+      - BASE_URL=http://localhost:5050
+      # 不使用任何 proxy（合規邊界 §6：不使用 proxy／輪替 IP）；若主機環境變數帶了 proxy 也不繼承
+      - HTTP_PROXY=
+      - HTTPS_PROXY=
+    ports:
+      - "127.0.0.1:5050:5000"
+
+volumes:
+  changedetection-data:

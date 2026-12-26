@@ -4,20 +4,24 @@
 狀態：Lin 已批准設計方向，等待書面規格審閱
 範圍：`/Volumes/MAC SSD/dev/Projects/nursing-coursetw-lin`
 
+## 修訂記錄
+
+- 2026-12-03（Lin 決策）：twna 改為允許自動抓取。2026-07-13 設計時的人工維護是當時限制下的做法；人工流程依賴維護者記得另存，2026-11-23 起每日新鮮度檢查連續失敗，人工步驟長期未執行。修訂後 twna 由 Mac 住宅 IP 自動抓取（§2、§5、§14）。robots.txt 上次實測 2026-07-10 為全站 `Disallow: /`；2026-12-03 自雲端無法重新驗證（DNS 可解析，HTTPS 連線逾時；雲端瀏覽器 DNS 解析失敗）。
+
 ## 1. 目標
 
 在不繞過來源網站限制的前提下，讓護理課程網站具備：
 
 1. 一般來源由 GitHub Actions 每週自動更新。
 2. `jct`、`tnpa` 由 Mac 的台灣住宅 IP 每週自動補抓。
-3. `twna` 保留人工開頁、另存 HTML 的必要步驟，其後匯入、去重、建站與推送自動完成。
+3. `twna` 由 Mac 住宅 IP 自動抓取，其後去重、建站與推送自動完成；人工開頁、另存 HTML 改為備援流程（見 §14）。
 4. 平常無需操作；自動排程失敗時可從 Finder 或 Dock 一鍵補跑。
 5. 雲端與本機不論誰先執行，都不會覆寫對方的成功狀態或製造重複抓取。
 6. 本機整週未成功時，由 GitHub 端的 watchdog 主動亮紅提醒。
 
 ## 2. 不可變更的合規邊界
 
-- `twna` 的 robots.txt 全站 `Disallow: /`。程式不得對該站發出自動化請求。
+- `twna`（2026-12-03 修訂）：允許自動抓取，僅由 Mac 住宅 IP 執行，使用表明身分的專案 User-Agent；頻率每週一次、每來源最多兩次。robots.txt 上次實測 2026-07-10 為全站 `Disallow: /`，本次修訂為維護者決策，依據見修訂記錄。
 - 不使用 proxy、住宅代理、輪替 IP、偽裝 User-Agent、cookie 重放或 header 欺騙。
 - 不使用 `verify=False`；老憑證站維持 `download_curl()` 完整驗證。
 - `jct`、`tnpa` 只從維護者本人的住宅網路執行，仍使用表明身分的專案 User-Agent。
@@ -35,10 +39,10 @@ self-hosted runner 直接掛在 public repository。候選專案與授權評估�
 
 | 台北時間 | 執行位置 | 行為 |
 |---|---|---|
-| 週日 14:00 | Mac launchd | 若本週尚未人工核對／匯入 twna，顯示提醒對話框 |
+| 週日 14:00 | Mac launchd | （2026-12-03 修訂：退役）twna 人工提醒取消 |
 | 週日 15:00 | GitHub Actions | 只跑 `cloud` 來源，重建並推送；不執行 jct、tnpa、twna |
-| 週日 15:00 | Mac launchd | twna 第二次提醒機會；已核對或已匯入則安靜退出 |
-| 週日 16:00 | Mac launchd | 執行既有本機更新：匯入 twna 另存頁、抓 jct/tnpa、建站、commit、push |
+| 週日 15:00 | Mac launchd | （2026-12-03 修訂：退役）twna 第二次提醒取消 |
+| 週日 16:00 | Mac launchd | 執行本機更新：抓 twna／jct／tnpa、建站、commit、push（twna 另存頁匯入改為備援） |
 | 週一 09:00 | GitHub Actions | watchdog 只讀 repo 資料，檢查本機與人工來源是否逾期 |
 | 隨時 | Finder／Dock | 一鍵執行與 16:00 完全相同的本機更新流程 |
 
@@ -50,8 +54,8 @@ self-hosted runner 直接掛在 public repository。候選專案與授權評估�
 `config/site.py` 的每個來源增加 `execution` 欄位：
 
 - `cloud`：GitHub-hosted runner 可正常抓取的公開來源。
-- `local`：`jct`、`tnpa`，只能由 Mac 住宅 IP 執行。
-- `manual`：`twna`，只讀本機人工匯入的 JSON，永不自動抓來源站。
+- `local`：`jct`、`tnpa`、`twna`，只能由 Mac 住宅 IP 執行。
+- `manual`：保留給未來 robots 禁爬或需登入且無法自動抓取的來源；目前無來源使用。`twna` 原為此模式，2026-12-03 修訂後改為 `local`。
 
 `scripts/update.py` 增加 profile 選擇能力。`--sources` 仍保留給開發與單來源診斷；正式 workflow
 使用 profile，避免來源清單同時散落在 Python 與 YAML。
@@ -62,7 +66,9 @@ merge 流程保留。
 
 ## 6. twna 人工提醒與資料新鮮度
 
-### 6.1 提醒方式
+> 2026-12-03 修訂：本節所述人工提醒流程退役（見 §14）。新鮮度改由自動抓取的 `last_success` 判定；`manual_imported_at`／`manual_checked_at` 保留為歷史欄位，不再作為 watchdog 判定依據。
+
+### 6.1 提醒方式（已退役）
 
 新增獨立的 twna reminder 程式與 launchd plist，使用 macOS 內建 `osascript` 顯示對話框，
 不加入第三方通知套件。
@@ -85,7 +91,7 @@ merge 流程保留。
 
 符合任一條件即安靜退出，不重複打擾。
 
-### 6.2 新鮮度欄位
+### 6.2 新鮮度欄位（歷史欄位，2026-12-03 修訂後不再作為判定依據）
 
 `data/manual_twna.json` 增加頂層欄位：
 
@@ -101,11 +107,11 @@ merge 流程保留。
 
 ### 6.3 16:00 本機更新結果
 
-- 找到 twna HTML：匯入、去重、更新新鮮度、歸檔原始檔；有新事件時重建 twna 資料。
-- 沒有 HTML 但本週日更新週期已人工確認：顯示「twna 本週已確認，無新匯入檔」。
-- 沒有 HTML且未確認：沿用舊資料，通知「twna 尚未核對，本次沿用上次資料」；不把它誤記為新鮮。
+- 抓取成功：去重、更新 `last_success`、重建 twna 資料。
+- 抓取失敗：沿用舊資料，狀態顯示 error 並通知；不把它誤記為新鮮。
+- 備援：若自動抓取連續失敗，可改用人工另存頁匯入（`scripts/import_twna_page.py`），匯入成功同樣更新新鮮度並歸檔原始檔。
 
-任何情況都不對 twna 發出網路請求。
+（2026-12-03 修訂：原「任何情況都不對 twna 發出網路請求」一句廢止。）
 
 ## 7. jct／tnpa 本機更新
 
@@ -116,9 +122,9 @@ merge 流程保留。
 - 同一天自動排程已成功，再按一鍵時跳過 jct／tnpa 網路請求。
 - 隔天再按允許重新抓，因官網可能每天新增課程。
 - `--force` 保留給明確需要重抓的維護操作。
-- 即使跳過 jct／tnpa，仍掃描並處理新的 twna 本機檔案。
+- 即使跳過 jct／tnpa，twna 仍按同日護欄執行（同日已成功不重抓）；另存頁匯入僅為備援，有新檔時才處理。
 
-本機流程維持：工作區保護 → pull → twna 匯入 → jct/tnpa 同日護欄 → 更新 → 健康檢查 →
+本機流程維持：工作區保護 → pull → 抓 twna／jct／tnpa（同日護欄）→ 更新 → 健康檢查 →
 diff-gated commit/push → 桌面通知。
 
 ### Git 競態處理
@@ -153,7 +159,7 @@ diff-gated commit/push → 桌面通知。
 檢查規則：
 
 - `jct`、`tnpa`：`last_success` 不在剛開始的星期日更新週期內，視為失聯並非零退出。
-- `twna`：`manual_imported_at` 與 `manual_checked_at` 兩者較新者不在該星期日更新週期內，視為尚未人工核對並非零退出。
+- `twna`：`last_success` 不在剛開始的星期日更新週期內，視為失聯並非零退出（與 jct／tnpa 相同；`manual_imported_at`／`manual_checked_at` 僅供歷史參考）。
 - 其他來源不在此 watchdog 範圍，仍由既有雲端健康三態負責。
 
 失敗只影響維護者的 GitHub Actions 通知，不在公開頁顯示詳細錯誤；符合既有「公開頁保持中性、
@@ -161,8 +167,8 @@ diff-gated commit/push → 桌面通知。
 
 ## 10. 錯誤處理
 
-- twna reminder 無法顯示：寫入本機 log，不改任何完成時間。
-- twna HTML 解析失敗：原始檔不歸檔、不更新新鮮度；本機更新失敗並通知。
+- twna reminder 無法顯示：（2026-12-03 修訂：提醒流程已退役，本條廢止。）
+- twna 抓取失敗：保留既有資料與 `last_success`，狀態顯示 error 並通知。備援另存頁匯入失敗時，原始檔不歸檔、不更新新鮮度。
 - jct 或 tnpa 單來源失敗：保留既有資料與 last_success，狀態顯示 error；另一來源繼續。
 - git pull、commit、rebase、push 任一步失敗：停止後續發布，保留 log 與桌面通知。
 - watchdog 讀不到或解析不了狀態檔：視為失敗，不可默認正常。
@@ -179,9 +185,9 @@ diff-gated commit/push → 桌面通知。
 3. 本輪未執行來源保留舊 events、status 與 last_success。
 4. 雲端先／本機先兩種順序得到相同的來源狀態。
 5. `sources_fresh_today()`：同日跳過、隔日允許、任一來源未成功則執行。
-6. twna 本週日更新週期已匯入／已確認／有待處理檔時不提醒。
-7. reminder 三個按鈕不會在未明確點擊時開啟網頁或寫入完成時間。
-8. twna 匯入即使新增 0 筆也更新人工核對時間；解析失敗不更新。
+6. （2026-12-03 修訂：退役）twna 人工提醒相關測試。
+7. （2026-12-03 修訂：退役）reminder 按鈕相關測試。
+8. twna 由 `local` profile 執行、`cloud` profile 不載入；同日已成功不重抓；抓取失敗保留舊資料與 `last_success`；備援匯入新增 0 筆仍更新核對時間，解析失敗不更新。
 9. watchdog 的星期日更新週期邊界與缺檔／壞 JSON。
 10. push non-fast-forward 只重試一次，且不重新呼叫任何 source fetch。
 11. 一鍵入口缺 SSD、缺 venv、工作區髒檔的錯誤呈現。
@@ -198,8 +204,8 @@ diff-gated commit/push → 桌面通知。
 6. 下一個正常週日排程做一次端到端驗收，作為該週唯一正常實跑。
 7. 驗收確認：
    - 雲端 log 不出現 jct／tnpa／twna 的來源請求。
-   - 14:00 提醒只在需要時出現，按「開啟課程頁」才開瀏覽器。
-   - 16:00 本機更新成功，jct／tnpa 各自刷新 last_success。
+   - （2026-12-03 修訂：14:00 提醒已退役，本條廢止。）
+   - 16:00 本機更新成功，twna／jct／tnpa 各自刷新 last_success。
    - 同一天再按一鍵不重抓 jct／tnpa。
    - 隔天的一鍵演練以 mock 驗證允許重抓，不為驗收額外打來源站。
    - 週一 watchdog 對新鮮資料通過，對測試中的逾期資料失敗。
@@ -207,8 +213,20 @@ diff-gated commit/push → 桌面通知。
 
 ## 13. 不在本次範圍
 
-- 讓 twna 自動抓取。
 - 導入 proxy、Playwright、Scrapy、Crawlee、Huginn、n8n 或 self-hosted runner。
 - 改寫 jct、tnpa parser；除非新的證據顯示住宅 IP 也無法解析。
 - 把週日自動排程改成每日。本設計只允許使用者隔日主動一鍵重抓。
 - 在公開頁顯示維護者錯誤細節。
+
+## 14. 2026-12-03 修訂：twna 自動抓取（待實作）
+
+維護者決策：twna 改為允許自動抓取（見修訂記錄）。以下為實作待辦，規格修訂本身不包含程式改動：
+
+1. `scripts/sources/twna.py`：實作 `fetch()`，用 `base.download()` 抓 `LIST_URL`（Mac 住宅 IP、表明身分的專案 User-Agent、1–2.5 秒隨機延遲；每週一次、同日成功不重抓）。沿用既有 `parse_saved_page()` 的列解析邏輯。
+2. `config/site.py`：twna `execution` 由 `manual` 改為 `local`，更新 `note`。
+3. 新鮮度：twna 改用 `last_success`；`manual_imported_at`／`manual_checked_at` 保留歷史，不再作為 watchdog 判定。
+4. 退役 twna reminder（`scripts/twna_reminder.py` 與對應 launchd plist）及 14:00／15:00 提醒排程；`scripts/import_twna_page.py` 保留為備援工具。
+5. 雲端 workflow 仍不執行 twna（只跑 `cloud`）；watchdog 規則同步更新（見 §9）。
+6. 測試：更新 §11 相關測試（profile 選擇、雲端排除、同日護欄、抓取失敗保留舊資料）。
+7. 驗收：下一個週日 16:00 本機更新實跑 twna，確認 `last_success` 刷新；雲端 log 不出現 twna 請求。
+8. 注意：2026-12-03 自雲端無法連上該站（DNS 可解析，HTTPS 連線逾時；雲端瀏覽器 DNS 解析失敗），實作與驗收須在 Mac 上進行。

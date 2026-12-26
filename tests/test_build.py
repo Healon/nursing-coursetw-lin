@@ -100,7 +100,7 @@ class TestManualSourceDates:
         blob = build.make_config_blob()
         assert "manualUpdatedAt" in blob  # 模板 manual 分支消費這個鍵
         assert set(blob["sourceExecutions"]) == set(blob["sources"])
-        assert blob["sourceExecutions"]["twna"] == "manual"
+        assert blob["sourceExecutions"]["twna"] == "local"  # 2026-12-03 起本機自動抓取
 
 
 class TestRealTemplate:

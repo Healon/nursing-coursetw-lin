@@ -1,7 +1,7 @@
 """Purpose: pipeline entry point — scrape sources, normalize/merge/filter, write data files, rebuild the page.
 Input:  --sources code1,code2（只跑指定來源）或 --profile cloud/local/manual（擇一）；
 --reset（忽略既有資料，從空開始）。
-Output: data/events.json、data/status.json、index.html。
+Output: data/events.json、data/status.json、data/status-history.json（趨勢紀錄）、index.html。
 
 失敗語意（刻意設計，勿改動順序）：
 - 「來源」失敗不會讓本程式失敗：逐來源隔離，結果進 status.json 與頁尾警示。
@@ -19,7 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from config import site as cfg
-from scripts import build, normalize, status
+from scripts import build, history, normalize, status
 from scripts.sources import VALID_EXECUTIONS, run_all
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,6 +59,9 @@ def main() -> None:
     # 用「通過驗證的存活筆數」重新判定各來源健康狀態：抓到卻整批壞掉會顯性化成 error，
     # 不會被抓取層的原始筆數蒙混成 ok（見 status.finalize_outcomes）。
     outcomes = status.finalize_outcomes(outcomes, survived_by_src)
+    # 筆數基線偵測：與近 30 天中位數比，驟降（含歸零）在 message 註明（P1-5，見 scripts/history.py）。
+    past_records = history.load()
+    outcomes = history.annotate_drops(outcomes, past_records, today)
 
     events = normalize.sort_events(
         normalize.window_filter(normalize.merge(previous, fresh), today)
@@ -76,6 +79,10 @@ def main() -> None:
 
     snapshot = status.compute(outcomes, status.load())
     status.save(snapshot)
+    # 趨勢紀錄：本次有跑的來源各追加一筆（同日重跑覆寫），只保留近期（P1-4）。
+    #（監控範圍＝enabled，與 status.compute 一致；--sources 手動預覽停用來源不入紀錄）
+    monitored = {c: oc for c, oc in outcomes.items() if cfg.SOURCES.get(c, {}).get("enabled", False)}
+    history.save(history.record(past_records, monitored, today))
 
     build.main()
 
