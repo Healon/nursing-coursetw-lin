@@ -1,78 +1,9 @@
 {
  "meta": {
-  "generated": "2026-12-25T14:46:28+00:00",
+  "generated": "2026-12-26T16:00:17+08:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
-  {
-   "date": "2026-12-18",
-   "title": "115年民眾參與病人安全教育訓練課程-視訊場-就醫環境隱形危機：跌倒風險辨識與預防",
-   "location": "報名後視訊連結於上課前一週提供",
-   "credits": {},
-   "cat": "safety",
-   "src": "jct",
-   "online": true,
-   "ondemand": false,
-   "region": "online",
-   "ctext": "醫策會教育訓練時數及公務人員繼續教育時數證明",
-   "url": "https://attend.jct.org.tw/activity/event_news_detail.php?arg=%2FJ6pNsBR58CFu2m2XHYwJ1tzMeUUj0QgqROk7%2BjJ7a5tvlRscx5M5uWfILHo"
-  },
-  {
-   "date": "2026-12-18",
-   "title": "115年護理資訊標竿學習暨推展經驗交流活動",
-   "location": "高雄榮民總醫院急診大樓第六會議室",
-   "credits": {},
-   "cat": "tech",
-   "src": "ni",
-   "online": false,
-   "ondemand": false,
-   "region": "south",
-   "ctext": "本課程不發予研習會證明書，申請護理師繼續教育積分中。",
-   "url": "https://www.ni.org.tw/v2/newsm_cload3.aspx?pidm=3555"
-  },
-  {
-   "date": "2026-12-18",
-   "title": "115年醫療品質學院實作課程-風險管理工具-FMEA工作坊",
-   "location": "醫策會701會議室",
-   "credits": {},
-   "cat": "safety",
-   "src": "jct",
-   "online": false,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "本課程提供醫策會教育訓練時數、公務人員繼續教育時數",
-   "url": "https://attend.jct.org.tw/activity/event_news_detail.php?arg=%2FMr4NpRasJWFu2m2XHYwJ1tzMeUTj0QgqROk7%2BjJ7a5tvlRscx5M5uWfILHo"
-  },
-  {
-   "date": "2026-12-18",
-   "title": "※[南部場]2026年Post-ISQua Highlights國際健康照護品質協會年會精萃分享-跨越國界看見品質",
-   "location": "國軍高雄總醫院",
-   "credits": {
-    "quality": 6.5
-   },
-   "cat": "clinical",
-   "src": "ahqroc",
-   "online": false,
-   "ondemand": false,
-   "region": "south",
-   "ctext": "",
-   "url": "https://www.ahqroc.org.tw/ClassDetail.aspx?sid=A-20261218"
-  },
-  {
-   "date": "2026-12-18",
-   "title": "※南部場2026年Post-ISQua Highlights國際健康照護品質協會年會精萃分享-跨越國界看見品質",
-   "location": "國軍高雄總醫院",
-   "credits": {
-    "quality": 6.5
-   },
-   "cat": "clinical",
-   "src": "ahqroc",
-   "online": false,
-   "ondemand": false,
-   "region": "south",
-   "ctext": "",
-   "url": "https://www.ahqroc.org.tw/ClassDetail.aspx?sid=A-20261218"
-  },
   {
    "date": "2026-12-19",
    "title": "Vibe Coding × AI程式開發-進階實戰班（規格驅動開發與AI協作）（第二梯）",
