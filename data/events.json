@@ -1,22 +1,9 @@
 {
  "meta": {
-  "generated": "2026-12-26T14:10:12+00:00",
+  "generated": "2026-12-27T16:00:16+08:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
-  {
-   "date": "2026-12-19",
-   "title": "Vibe Coding × AI程式開發-進階實戰班（規格驅動開發與AI協作）（第二梯）",
-   "location": "台北",
-   "credits": {},
-   "cat": "tech",
-   "src": "itri",
-   "online": false,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "時數 12 小時",
-   "url": "https://college.itri.org.tw/Lesson/LessonData/2C0D0E95-1766-4765-A64E-012943479923"
-  },
   {
    "date": "2026-12-21",
    "title": "※AI工具在醫療品質與病人安全實踐與應用",
