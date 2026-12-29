@@ -1,95 +1,9 @@
 {
  "meta": {
-  "generated": "2026-12-28T17:48:23+00:00",
+  "generated": "2026-12-29T16:00:16+08:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
-  {
-   "date": "2026-12-21",
-   "title": "※AI工具在醫療品質與病人安全實踐與應用",
-   "location": "佛教慈濟醫療財團法人台北慈濟醫院 合心樓3F合心會議室",
-   "credits": {
-    "quality": 6
-   },
-   "cat": "tech",
-   "src": "ahqroc",
-   "online": false,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "",
-   "url": "https://www.ahqroc.org.tw/ClassDetail.aspx?sid=A-20261221-1"
-  },
-  {
-   "date": "2026-12-21",
-   "title": "※AI工具職場應用實務工作坊",
-   "location": "佛教慈濟醫療財團法人台北慈濟醫院 合心樓3F合心會議室",
-   "credits": {
-    "quality": 6
-   },
-   "cat": "tech",
-   "src": "ahqroc",
-   "online": false,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "",
-   "url": "https://www.ahqroc.org.tw/ClassDetail.aspx?sid=A-20261221-1"
-  },
-  {
-   "date": "2026-12-21",
-   "title": "※[北部場]2026年Post-ISQua Highlights國際健康照護品質協會年會精萃分享-跨越國界看見品質",
-   "location": "馬偕紀念醫院(台北院區",
-   "credits": {
-    "quality": 6.5
-   },
-   "cat": "clinical",
-   "src": "ahqroc",
-   "online": false,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "",
-   "url": "https://www.ahqroc.org.tw/ClassDetail.aspx?sid=A-20261221"
-  },
-  {
-   "date": "2026-12-21",
-   "title": "※北部場2026年Post-ISQua Highlights國際健康照護品質協會年會精萃分享-跨越國界看見品質",
-   "location": "馬偕紀念醫院(台北院區",
-   "credits": {
-    "quality": 6.5
-   },
-   "cat": "clinical",
-   "src": "ahqroc",
-   "online": false,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "",
-   "url": "https://www.ahqroc.org.tw/ClassDetail.aspx?sid=A-20261221"
-  },
-  {
-   "date": "2026-12-21",
-   "title": "【免費課程】AI驅動市場需求分析：AI 賦能市場洞察與精準決策實作應用 (臺北班)",
-   "location": "台北",
-   "credits": {},
-   "cat": "tech",
-   "src": "itri",
-   "online": false,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "時數 30 小時",
-   "url": "https://college.itri.org.tw/Lesson/LessonData/05604949-128D-418E-8253-9A9482CB1448"
-  },
-  {
-   "date": "2026-12-21",
-   "title": "圖神經網路實戰應用-從圖資料到AI建模解決方案",
-   "location": "台北",
-   "credits": {},
-   "cat": "tech",
-   "src": "itri",
-   "online": false,
-   "ondemand": false,
-   "region": "north",
-   "ctext": "時數 12 小時",
-   "url": "https://college.itri.org.tw/Lesson/LessonData/204994B5-5346-4069-A41E-C89840907CD7"
-  },
   {
    "date": "2026-12-22",
    "title": "【產業新尖兵計畫】廠區智慧AI監測與城市基礎設施數位化養成班（高雄班）",
