@@ -1,7 +1,18 @@
-"""Offline watchdog for the sources that GitHub Actions cannot fetch directly.
+"""Offline watchdog: local-source freshness + consecutive-empty alert for every enabled source.
 
 The checker reads repository JSON only.  It never imports a source scraper and
 never issues a network request.
+
+2026-12-03 修訂（設計文件 §9、§14）：twna 改為本機自動抓取，新鮮度改看 status.json 的
+last_success（與 jct/tnpa 同一套判定，只是窗不同）。data/manual_twna.json 的
+manual_imported_at／manual_checked_at 保留為歷史欄位，不再作為 watchdog 判定依據。
+
+2026-12-03 P1 修訂：
+- 監看清單改由 config.SOURCES 的 execution 推導（enabled 且 execution=local），不再寫死；
+  各來源新鮮窗讀 config 的 freshness_max_age_days，未設用每日預設 DEFAULT_MAX_AGE_DAYS。
+- 新增：任一 enabled 來源 status.json 目前為 empty 且連續超過 7 天（見
+  scripts/history.empty_streak_days）也算失敗，讓 workflow 亮紅，不再靜默數月。
+  local 來源已由新鮮窗涵蓋（empty 不刷新 last_success），不重複回報。
 """
 from __future__ import annotations
 
@@ -12,21 +23,37 @@ import sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts import twna_freshness
+from config import site as cfg
+from scripts import history
+from scripts.sources import select_source_codes
+
+ROOT = Path(__file__).resolve().parents[1]
 
 STATUS_PATH = ROOT / "data" / "status.json"
-MANUAL_TWNA_PATH = ROOT / "data" / "manual_twna.json"
+HISTORY_PATH = history.HISTORY_PATH
 TAIPEI = ZoneInfo("Asia/Taipei")
-LOCAL_SOURCES = ("jct", "tnpa")
-# 每來源獨立新鮮窗（2026-07-26 隨「週更改日更」導入，取代原本共用的週日週期判定）：
-# - jct/tnpa 由本機每天 16:00 補抓，watchdog 每天 09:13 跑在當日更新之前，健康常態的
-#   last_success 是「昨天」；窗留 2 天＝再容忍一次 Mac 沒開機，第 3 天起亮紅。
-# - twna 仍為人工每週維護（robots 禁爬），窗 8 天＝一週節奏加一天寬限。
-LOCAL_SOURCE_MAX_AGE_DAYS = 2
-TWNA_MAX_AGE_DAYS = 8
+# 每日預設新鮮窗（天數，以 last_success 日期計）：
+# - jct/tnpa 等 local 來源由本機每天 16:00 補抓，watchdog 每天 09:13 跑在當日更新之前，健康
+#   常態的 last_success 是「昨天」；窗留 2 天＝再容忍一次 Mac 沒開機，第 3 天起亮紅。
+# - 每週抓一次的來源（twna）在 config 設 freshness_max_age_days=8（週節奏加一天寬限）。
+#   抓到 0 筆（empty）或失敗（error）都不刷新 last_success，連續超過窗就亮紅。
+DEFAULT_MAX_AGE_DAYS = 2
+
+
+def local_sources() -> tuple[str, ...]:
+    """watchdog 監看的本機來源：config 中 enabled 且 execution=local（唯一依據）。"""
+    return tuple(select_source_codes(profile="local"))
+
+
+def source_max_age_days() -> dict[str, int]:
+    """各本機來源的新鮮窗天數（呼叫時讀 config，改 config 即生效）；窗短的（每日）排前面。"""
+    windows = {
+        code: int(cfg.SOURCES[code].get("freshness_max_age_days", DEFAULT_MAX_AGE_DAYS))
+        for code in local_sources()
+    }
+    return dict(sorted(windows.items(), key=lambda item: item[1]))
 
 
 def _aware_now(now: dt.datetime) -> dt.datetime:
@@ -39,6 +66,7 @@ def _local_source_failure(
     status_snapshot: dict,
     code: str,
     today: dt.date,
+    max_age_days: int,
 ) -> str | None:
     try:
         value = status_snapshot["sources"][code]["last_success"]
@@ -49,51 +77,47 @@ def _local_source_failure(
     if last_success > today:
         return f"{code}: last_success 位於未來（{last_success.isoformat()}）"
     age_days = (today - last_success).days
-    if age_days > LOCAL_SOURCE_MAX_AGE_DAYS:
-        return f"{code}: 已 {age_days} 天未成功更新（最近 {last_success.isoformat()}）"
+    if age_days > max_age_days:
+        return f"{code}: 已 {age_days} 天未成功更新（最近 {last_success.isoformat()}，上限 {max_age_days} 天）"
     return None
 
 
-def _twna_failure(manual_twna: dict, now: dt.datetime) -> str | None:
-    try:
-        latest = twna_freshness.latest_manual_activity(manual_twna)
-    except (AttributeError, TypeError, ValueError):
-        return "twna: 缺少或無效的手動檢查時間"
-
-    if latest is None:
-        return "twna: 缺少或無效的手動檢查時間"
-    if latest > now:
-        return f"twna: 手動檢查時間位於未來（{latest.isoformat()}）"
-
-    if not twna_freshness.is_fresh(manual_twna, now, max_age_days=TWNA_MAX_AGE_DAYS):
-        return (
-            f"twna: 人工維護已超過 {TWNA_MAX_AGE_DAYS} 天未更新"
-            f"（最近 {latest.isoformat()}）"
-        )
-    return None
-
-
-def evaluate(
+def empty_streak_failures(
     status_snapshot: dict,
-    manual_twna: dict,
-    now: dt.datetime,
+    records: list[dict],
+    today: dt.date,
+    *,
+    skip: tuple[str, ...] = (),
 ) -> list[str]:
-    """Return one failure per source whose data is older than its freshness window."""
-    local_now = _aware_now(now)
-
+    """目前 empty 且連續超過 EMPTY_STREAK_ALERT_DAYS 天的 enabled 來源，各回一行。"""
     failures: list[str] = []
-    for code in LOCAL_SOURCES:
-        failure = _local_source_failure(
-            status_snapshot,
-            code,
-            local_now.date(),
+    sources = status_snapshot.get("sources") or {}
+    for code, src in cfg.SOURCES.items():
+        if code in skip or not src.get("enabled", False):
+            continue
+        current = sources.get(code) or {}
+        days = history.empty_streak_days(
+            records, code, current.get("status", ""), current.get("last_success", ""), today
         )
+        if days > history.EMPTY_STREAK_ALERT_DAYS:
+            last = current.get("last_success") or "從未"
+            failures.append(
+                f"{code}: 已連續 {days} 天抓到 0 筆（empty，最近成功 {last}，上限 "
+                f"{history.EMPTY_STREAK_ALERT_DAYS} 天），可能網站改版或選擇器失效"
+            )
+    return failures
+
+
+def evaluate(status_snapshot: dict, now: dt.datetime, records: list[dict] | None = None) -> list[str]:
+    """Return one failure per stale local source, then one per source empty for > 7 days."""
+    today = _aware_now(now).date()
+    windows = source_max_age_days()
+    failures: list[str] = []
+    for code, max_age_days in windows.items():
+        failure = _local_source_failure(status_snapshot, code, today, max_age_days)
         if failure:
             failures.append(failure)
-
-    twna_failure = _twna_failure(manual_twna, local_now)
-    if twna_failure:
-        failures.append(twna_failure)
+    failures.extend(empty_streak_failures(status_snapshot, records or [], today, skip=tuple(windows)))
     return failures
 
 
@@ -110,24 +134,25 @@ def main(
     *,
     now: dt.datetime | None = None,
     status_path: Path | None = None,
-    manual_path: Path | None = None,
+    history_path: Path | None = None,
 ) -> int:
-    parser = argparse.ArgumentParser(description="檢查本機／手動來源資料是否過期（完全離線）")
+    parser = argparse.ArgumentParser(description="檢查本機來源是否過期、任一來源是否連續 empty（完全離線）")
     parser.parse_args(argv)
 
     failures = evaluate(
         _load_dict(status_path or STATUS_PATH),
-        _load_dict(manual_path or MANUAL_TWNA_PATH),
         now or dt.datetime.now(TAIPEI),
+        history.load(history_path or HISTORY_PATH),
     )
     if failures:
         for failure in failures:
             print(failure)
         return 1
 
+    windows = "、".join(f"{code}（{days} 天內）" for code, days in source_max_age_days().items())
     print(
-        "fresh: jct、tnpa（"
-        f"{LOCAL_SOURCE_MAX_AGE_DAYS} 天內）與 twna（{TWNA_MAX_AGE_DAYS} 天內）皆在新鮮窗內"
+        f"fresh: {windows or '（無本機來源）'} 的 last_success 皆在新鮮窗內；"
+        f"無來源連續 empty 超過 {history.EMPTY_STREAK_ALERT_DAYS} 天"
     )
     return 0
 

@@ -21,6 +21,16 @@ https://github.com/TLAN1012/Taiwan_Nurse_CNT）scrape_psy 的邏輯，程式碼�
 無積分欄（credits={} 恆空）；url 優先採用 news1.aspx?entry=NNN 的絕對網址（同一 entry 的
 「發佈日期」欄與「主題」欄各自成一個錨點，內容重複，只取第一次出現），href 缺失或明顯不可用
 （如 javascript: 偽連結）時退回列表頁本身。
+
+2026-12-03 P2 診斷與改寫（Scrapling／lxml）：本機（雲端 VM）連 psynurse.org.tw 失敗（egress
+proxy 斷線，自動重試 3 次後放棄），live 偵察未取得頁面，原因以 git 歷史推定：data/status.json
+顯示本站筆數 2026-07-29 由 2→1、2026-08-06 由 1→0，恰好是兩則研習公告（7/29、8/6）的辦理日，
+即站方在活動辦完後就撤下研習公告；此後首頁沒有新的「研習＋民國日期」公告，HTTP 200 但 0 筆
+（中間 08-15 有一次站方 500）。推定為「真的沒課（沒有新研習公告）」而非選擇器失效，待 Mac 上以
+scripts/smoke_test.py --sources psy 驗收確認。改寫內容：
+- 結構錨點：消息公告連結 news1.aspx?entry= 一則都沒有 → raise base.SourceStructureError；
+  公告在但沒有研習公告 → base.confirm_empty()（message 寫出本頁公告則數）。
+- 關鍵字放寬為 研習／研討會／工作坊（仍須同時抽得出民國辦理日期，陷阱案例照樣排除）。
 """
 from __future__ import annotations
 
@@ -31,13 +41,12 @@ from urllib.parse import urljoin
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from bs4 import BeautifulSoup
-
 from scripts.sources import base
 
 URL = "https://www.psynurse.org.tw/news.aspx"
 
-_KEYWORD_RE = re.compile(r"研習")
+_KEYWORD_RE = re.compile(r"研習|研討會|工作坊")
+_ENTRY_RE = re.compile(r"news1\.aspx\?entry=(\d+)", re.IGNORECASE)
 _ONLINE_RE = re.compile(r"線上|直播|視訊|遠距|webinar", re.IGNORECASE)
 
 
@@ -46,23 +55,34 @@ def _is_online(text: str) -> bool:
     return bool(_ONLINE_RE.search(text))
 
 
-def parse(html: str) -> list[dict]:
-    """解析消息公告列表頁，只保留含「研習」關鍵字且能抽出民國辦理日期的公告；純函式、不連網。
+def count_entries(html: str) -> int:
+    """頁面上消息公告（news1.aspx?entry=）的則數（同一 entry 只算一次）；純函式。"""
+    page = base.selector(html, URL)
+    entries = set()
+    for a in page.css("a[href]"):
+        m = _ENTRY_RE.search(str(a.attrib.get("href", "")))
+        if m:
+            entries.add(m.group(1))
+    return len(entries)
 
-    同一 entry 在表格中會出現兩次（日期欄＋主題欄各一個錨點，文字相同），用 href+title 當
+
+def parse(html: str) -> list[dict]:
+    """解析消息公告列表頁，只保留含研習類關鍵字且能抽出民國辦理日期的公告；純函式、不連網。
+
+    同一 entry 在表格中會出現兩次（日期欄＋主題欄各一個錨點），用 href+title 當
     去重鍵只取第一次出現。
     """
-    soup = BeautifulSoup(html, "html.parser")
+    page = base.selector(html, URL)
     seen: set[str] = set()
     events: list[dict] = []
-    for a in soup.find_all("a", href=True):
-        title = " ".join(a.get_text().split())
+    for a in page.css("a[href]"):
+        title = base.node_text(a)
         if not title or not _KEYWORD_RE.search(title):
             continue
         date_iso = base.roc_date_to_iso(title)
         if date_iso is None:
             continue
-        href = a["href"].strip()
+        href = str(a.attrib.get("href", "")).strip()
         key = f"{href}|{title}"
         if key in seen:
             continue
@@ -80,6 +100,17 @@ def parse(html: str) -> list[dict]:
     return events
 
 
+def evaluate(html: str) -> list[dict]:
+    """parse＋結構判定（fetch 與 live smoke test 共用）。"""
+    entries = count_entries(html)
+    if entries == 0:
+        raise base.SourceStructureError("消息公告頁找不到任何 news1.aspx?entry= 公告連結，可能網站改版")
+    events = parse(html)
+    if not events:
+        base.confirm_empty(f"消息公告 {entries} 則都在，但沒有含民國辦理日期的研習公告")
+    return events
+
+
 def fetch() -> list[dict]:
     html = base.download(URL)
-    return parse(html)
+    return evaluate(html)

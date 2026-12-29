@@ -1,0 +1,17 @@
+{
+ "_comment": "changedetection.io 監測清單（P2-1）。11 個來源列表頁＝config/site.py 中 enabled 來源扣掉 twna（robots.txt 全站 Disallow，只由 Mac 每週抓一次，不再加監測請求）。url 必須與 config 的 SOURCES[code].url 一致（tests/test_p2_monitoring.py 檢查）。group=cloud 變化時觸發 GitHub workflow_dispatch；group=local（jct／tnpa，雲端連不上）只在 changedetection 記錄變化、不觸發雲端，由 Mac 每日 local_update 補抓。include_filters 只取列表區塊，避開 CSRF token、瀏覽人數、預設查詢日期等每次都變的雜訊；選擇器找不到時 changedetection 會發 filter-not-found 通知，可當作改版警訊。",
+ "check_interval_hours": 24,
+ "watches": [
+  {"source": "nuna", "group": "cloud", "url": "https://www.nurse.org.tw/publicUI/D/D101.aspx", "include_filters": ["#ContentPlaceHolder1_GridView1"]},
+  {"source": "critical", "group": "cloud", "url": "https://www.taccn.org.tw/activity/list/2", "include_filters": ["table.act_month", "div.actlist-news"]},
+  {"source": "psy", "group": "cloud", "url": "https://www.psynurse.org.tw/news.aspx", "include_filters": ["//a[contains(@href, 'news1.aspx?entry=')]"]},
+  {"source": "tnna", "group": "cloud", "url": "https://www.tnna.org.tw/home/v2/study_list.asp", "include_filters": ["//a[contains(@href, 'study_content.asp')]"]},
+  {"source": "tnma", "group": "cloud", "url": "https://www.tnma100.org.tw/training/training02.asp", "include_filters": ["//table[.//td[contains(., '活動名稱')]]"]},
+  {"source": "ni", "group": "cloud", "url": "https://www.ni.org.tw/v2/newsm_cload3.aspx", "include_filters": ["table.footable"]},
+  {"source": "ahqroc", "group": "cloud", "url": "https://www.ahqroc.org.tw/Class.aspx", "include_filters": ["a.news_List"]},
+  {"source": "hospice", "group": "cloud", "url": "https://www.hospicenurse.org.tw/ehc-tahpn/s/w/edu/schedule/schedule1?integrationProperty=1", "include_filters": ["table.break-table"]},
+  {"source": "itri", "group": "cloud", "url": "https://college.itri.org.tw/Lesson/LessonList?FolderGUIDs=41098C03-5148-4153-964A-2DE86697F68F", "include_filters": ["table#sample_1"]},
+  {"source": "jct", "group": "local", "url": "https://attend.jct.org.tw/activity/event_news_calendar.php", "include_filters": ["table.table2"]},
+  {"source": "tnpa", "group": "local", "url": "https://www.tnpa.org.tw/events/", "include_filters": ["li.event__item"]}
+ ]
+}

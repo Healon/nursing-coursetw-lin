@@ -98,7 +98,8 @@ pytest -q
 
 有些學會網站的活動頁 `robots.txt` 全站 `Disallow`，或整個活動列表都要會員登入才看得到。
 遇到這種情況不要繞過限制硬爬，改用「手動維護」模式：由你自己瀏覽官網、手動把課程資訊
-填進一份 JSON，程式只負責讀檔轉換成事件，完全不發出網路請求（範例見 `twna` 來源）。
+填進一份 JSON，程式只負責讀檔轉換成事件，完全不發出網路請求。`twna` 原為此模式，
+2026-12-03 起經維護者決策改為自動抓取（見設計文件修訂記錄），不再是手動維護範例。
 
 **建立方式**：
 
@@ -163,11 +164,10 @@ watchdog 取兩者較新者判斷資料是否仍新鮮；不要用自動排程�
    `python3 scripts/update.py --sources <代碼>` 驗證能正常併入 `data/events.json`。之後每次要更新，方式一是
    直接編輯這份 JSON；不想手動打字的話，twna 來源另外準備了方式二（見下）。
 
-### 方式二：另存網頁匯入（推薦，較省力；以 twna 為例，寫給非工程師看）
+### 方式二：另存網頁匯入（備援；以 twna 為例，寫給非工程師看）
 
-twna（台灣護理學會）不用你逐欄手動打字抄課程資訊，改用瀏覽器「另存」＋一個小工具自動整理，
-全程不連網（工具只讀你另存到電腦裡的檔案，不會主動連去 twna 網站，符合它 robots.txt 全站
-禁爬的限制）：
+twna（台灣護理學會）自 2026-12-03 起改為本機自動抓取；以下另存匯入流程保留為備援，
+自動抓取連續失敗時才用。工具全程不連網（只讀你另存到電腦裡的檔案，不會主動連去 twna 網站）：
 
 1. 用瀏覽器開啟 twna 課程列表頁（活動報名頁）。
 2. 瀏覽器按 `⌘S`（或選單「檔案」→「另存新檔」），**格式選「網頁，僅 HTML」**（不要選
@@ -205,33 +205,18 @@ launchctl load ~/Library/LaunchAgents/com.lin.twna-watch.plist
 - 注意：plist 內的路徑指向本專案在外接 SSD 的位置，專案搬家或換機時要同步修改；
   且必須用專案 venv 的 Python（系統 Python 在 launchd 下讀外接 SSD 會被權限擋）。
 
-### 每週人工核對提醒（已採用）
+### 每週人工核對提醒（2026-12-03 已退役）
 
-週日 14:00 與 15:00，`com.lin.twna-reminder` 會在本週日更新週期尚未匯入／確認時顯示對話框；
-前一個星期日的匯入不會壓掉新一週提醒。
-「開啟課程頁」必須由你明確點選才會交給瀏覽器；程式本身不下載或自動存取 TWNA。
-另存成「僅 HTML」到專案的 `download-twna/` 後，16:00 的本機更新會自動匯入。若官網確實沒有新課，
-按「本週已確認」只更新 `manual_checked_at`；「稍後提醒」則保留逾期狀態，15:00 再提醒。
-
-安裝或更新前，必須先把含 `scripts/twna_reminder.py` 的版本整合到正式專案；不要從暫時的
-worktree 直接載入。下列命令固定指向 `/Volumes/MAC SSD/dev/Projects/nursing-coursetw-lin`，並在
-改變 launchd 狀態前確認正式 venv 與腳本都存在：
+twna 改為本機自動抓取（設計文件 §14），`com.lin.twna-reminder` 與 `scripts/twna_reminder.py`
+已從 repo 移除，週日 14:00／15:00 提醒不再需要。Mac 上若仍裝著舊的 LaunchAgent，請卸載
+（否則 launchd 會反覆執行已不存在的腳本）：
 
 ```bash
-PROJECT="/Volumes/MAC SSD/dev/Projects/nursing-coursetw-lin"
-AGENT="$HOME/Library/LaunchAgents/com.lin.twna-reminder.plist"
-test -x "$PROJECT/.venv/bin/python" || { echo "找不到正式專案 venv" >&2; exit 1; }
-test -f "$PROJECT/scripts/twna_reminder.py" || { echo "正式專案尚未整合 twna reminder" >&2; exit 1; }
-mkdir -p "$HOME/Library/LaunchAgents"
-cp "$PROJECT/scripts/launchd/com.lin.twna-reminder.plist" "$AGENT"
-launchctl bootout "gui/$(id -u)" "$AGENT" 2>/dev/null || true
-launchctl bootstrap "gui/$(id -u)" "$AGENT"
-launchctl print "gui/$(id -u)/com.lin.twna-reminder"
+launchctl bootout "gui/$(id -u)" ~/Library/LaunchAgents/com.lin.twna-reminder.plist 2>/dev/null || true
+rm -f ~/Library/LaunchAgents/com.lin.twna-reminder.plist
 ```
 
-- 紀錄：`tail /tmp/nursing-twna-reminder.log`
-- 移除：`launchctl bootout "gui/$(id -u)" ~/Library/LaunchAgents/com.lin.twna-reminder.plist && rm ~/Library/LaunchAgents/com.lin.twna-reminder.plist`
-- 外接 SSD 必須掛載；若路徑搬移，先修改 plist 再重新 bootstrap。
+另存頁匯入（`scripts/import_twna_page.py`、`download-twna/`）保留為自動抓取失敗時的備援。
 
 ## 部署到 GitHub Pages
 
@@ -256,8 +241,8 @@ launchctl print "gui/$(id -u)/com.lin.twna-reminder"
 ## 本機更新（一個指令）
 
 雲端每天 15:17 只更新 9 家 `cloud` 來源，不執行會擋 GitHub 機房 IP 的醫策會 jct、
-專科護理師學會 tnpa（LESSONS L-2026-07-10-008），也不執行 robots 禁爬的 twna。
-後三家的本機資料由**同一個指令**補完：
+專科護理師學會 tnpa（LESSONS L-2026-07-10-008），也不執行 twna。
+後三家的本機資料由**同一個指令**補完（twna 自 2026-12-03 起改為本機自動抓取，不再是手動維護）：
 
 ```bash
 .venv/bin/python scripts/local_update.py
@@ -296,21 +281,49 @@ launchctl load ~/Library/LaunchAgents/com.lin.nursing-local-update.plist
 ### 每天 09:13 失聯偵測
 
 `.github/workflows/freshness-watchdog.yml` 每天台北 09:13 執行
-`scripts/check_freshness.py`。它只讀 repo 裡的 `data/status.json` 與 `data/manual_twna.json`，
-不載入 parser、不連來源網站；jct/tnpa 最近成功日不得超過 2 天（容忍一次沒開機），twna
-人工維護不得超過 8 天（週節奏＋1 天寬限），否則（含缺漏、格式錯誤或時間位於未來）
+`scripts/check_freshness.py`。它只讀 repo 裡的 `data/status.json`，
+不載入 parser、不連來源網站；jct/tnpa 的 `last_success` 不得超過 2 天（容忍一次沒開機），twna
+（2026-12-03 起本機每週自動抓取）的 `last_success` 不得超過 8 天（週節奏＋1 天寬限），否則（含缺漏、格式錯誤或時間位於未來）
 Actions 會亮紅。也可在 Actions 頁手動 Run workflow。
+
+2026-12-03 P1 起：
+
+- 監看哪些本機來源、窗多長，全由 `config/site.py` 的 `execution`（＝`local`）與選填
+  `freshness_max_age_days` 決定；`scripts/local_update.py` 補抓清單也讀同一欄位。來源要改本機跑，只改 config 一處。
+- 任一 enabled 來源目前 empty 且連續超過 7 天（依 `data/status-history.json`，紀錄不足時退回
+  `last_success`）也會讓 watchdog 亮紅。
+- `update.yml` 在 overall 為 partial／down，或來源筆數相對近 30 天中位數驟降 80% 以上（含歸零）時，
+  自動開（或在既有的 open issue 留言）標籤 `source-health` 的 GitHub issue。
+- `data/status-history.json` 由 `update.py` 每次執行自動追加（日期、來源、status、筆數），只保留近 60 天，勿手動編輯。
+- 下載層（`base.download`／`download_curl`）對 timeout、連線失敗、HTTP 5xx 自動重試 2 次（指數退避 5／10 秒），4xx 不重試。
+
+2026-12-03 P2 起：
+
+- **0 筆分得清是「沒課」還是「壞了」**：parser 可呼叫 `base.confirm_empty()`（結構錨點都在、站方真的沒資料，
+  status message 寫「結構正常無資料：…」）或 raise `base.SourceStructureError`（錨點不見＝改版，status 記 error）。
+  critical、psy、tnma、hospice 已改用此機制；其餘 parser 照舊（0 筆仍顯示「可能網站改版或選擇器失效」）。
+- **截斷可見**：parser 用 `base.note()` 留的附註會併進 `status.json` 的 message，例如 critical 列表超過
+  `MAX_DETAIL_PAGES`（12）時寫出捨棄筆數；hospice 站方總筆數大於第 1 頁筆數時也會註明。
+- **Live smoke test**：`python scripts/smoke_test.py --sources critical,hospice`（或 `--profile cloud`）用 live 頁面
+  只跑 fetch＋parse、不寫任何資料；判定「fixture 過期」（結構錨點不見／0 筆且無法確認結構／解析全無效）時
+  exit 1，並指出要刷新的 `tests/fixtures/<code>_*.html`。雲端版為 Actions 的 `live-parser-smoke`（手動觸發，
+  不擋發布、不抓 jct／tnpa／twna）。每次實跑＝多一輪完整抓取，每月或修 parser 後跑一次即可，勿排成每日。
+- **changedetection.io 監測**：部署設定在 `deploy/changedetection/`（尚未部署，於 Mac 上做；步驟、secret 與待辦見該目錄
+  README）。cloud 來源列表頁變化時以 `workflow_dispatch`（`trigger=changedetection`）觸發 `update.yml`；
+  `scripts/dispatch_guard.py` 讓排程與變化觸發合計每天最多完整更新一次，人工手動觸發不受限。
+- 解析：critical／psy／tnma／hospice 改用 Scrapling 的 parser（`base.selector()`，lxml 底層）；只用解析，不用
+  Scrapling 的 Fetcher（會偽裝瀏覽器指紋，違反禮貌守則）。Mac 本機 venv 需重跑 `pip install -r requirements.txt`。
 
 ### 本機更新失敗時
 
 - **工作區髒檔**：訊息會列出非資料產物。先用 `git status` 確認，將自己的程式／文件改動 commit
   或暫存後再按一鍵；不要直接刪除不認得的檔案。
-- **watchdog 過期**：先看本機 log 與 Actions。twna 請人工另存或按「本週已確認」；jct/tnpa
-  則在住宅網路執行一鍵更新。不要用 proxy、偽裝 header 或把來源放回雲端。
+- **watchdog 過期**：先看本機 log 與 Actions。jct/tnpa/twna 都在住宅網路執行一鍵更新；twna
+  自動抓取持續失敗時，改用另存頁備援（存到 `download-twna/` 後跑一鍵更新）。不要用 proxy、偽裝 header 或把來源放回雲端。
 - **push 遇到一般競速**：程式會自動做一次 `pull --rebase` 後重推。若 rebase 衝突，程式會 abort
   並通知，不會無限重試；用 `git status` 確認已無 rebase，再人工整合遠端變更後重跑。
 - **log**：Finder/Dock 一鍵看 `~/Library/Logs/nursing-course-update.log`；launchd 排程看
-  `/tmp/nursing-local-update.log`；提醒看 `/tmp/nursing-twna-reminder.log`。
+  `/tmp/nursing-local-update.log`。
 
 ## 出錯時你會看到什麼（刻意設計，不會靜默失敗）
 
@@ -329,7 +342,7 @@ Actions 亮紅時：開 repo → Actions → 點該次執行看哪個來源失�
 - 所有請求一律走 `base.download()`：內建 1 至 2.5 秒隨機延遲與表明身分的 User-Agent（請到 `SCRAPE["user_agent"]` 填上聯絡方式）。極少數老憑證網站改走 `base.download_curl()`（同樣完整驗證憑證，見該函式 docstring）；**禁止**用 verify=False 關閉憑證驗證。
 - 只抓公開、免登入頁面；需登入的來源不爬，改人工維護。
 - 每張活動卡保留回連原始報名頁，不轉載全文，資料著作權歸各學會。
-- 新增來源前先看該站 `robots.txt`；被明確禁止就不要爬（實例：台灣護理學會，改手動維護）。
+- 新增來源前先看該站 `robots.txt`；被明確禁止原則上不要爬，改手動維護。例外須由維護者明確決策並記錄在設計文件修訂記錄（2026-12-03：台灣護理學會 twna 經維護者決策改為自動抓取）。
 - 開發新 parser 時，對外實跑以 2 次為上限（偵察 1 次＋最終驗收 1 次），中間迭代一律餵本地快取檔，不重抓（2026-07-10 教訓：把驗收步驟也各自實跑會讓請求量翻倍破預算）。
 
 ## 專案結構
@@ -340,13 +353,17 @@ scripts/sources/         來源 parser：base.py 共用工具、demo.py 離線�
 scripts/update.py        pipeline 入口（scrape → normalize → 寫檔 → build）
 scripts/normalize.py     純函式：驗證、去重合併、時間窗
 scripts/status.py        來源健康快照與 CI 閘門（--check）
+scripts/smoke_test.py    live parser 煙霧測試（只 parse 不寫資料；判定 fixture 過期）
+scripts/dispatch_guard.py update.yml 同日護欄（changedetection 觸發＋排程每天最多一次）
+deploy/changedetection/  changedetection.io 自架監測設定（docker-compose、監測清單、provision）
 scripts/build.py         樣板注入，產出 index.html
 templates/index.html.tpl 版面樣板（改版面改這裡）
 data/events.json         活動資料（單一事實來源，自動產生）
 data/status.json         來源健康狀態（自動產生）
 index.html               發布頁（自動產生，勿手改）
 tests/                   離線測試（fixture 驅動，不連網）
-.github/workflows/update.yml  每日自動更新流程
+.github/workflows/update.yml  每日自動更新流程（亦接受 changedetection workflow_dispatch）
+.github/workflows/live-smoke.yml  live parser 煙霧測試（手動觸發，不擋發布）
 docs/ARCHITECTURE.md     逆向拆解報告與設計決策
 ```
 

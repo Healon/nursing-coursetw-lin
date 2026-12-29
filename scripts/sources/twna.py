@@ -1,38 +1,47 @@
-"""Purpose: twna（台灣護理學會）來源 —— 手動維護清單，不連網、不自動爬取。
-Input:  data/manual_twna.json（維護者手動編輯的事件清單，由 scripts/import_twna_page.py
-        半自動匯入器或手動編輯填入）。
+"""Purpose: twna（台灣護理學會）來源 —— 2026-12-03 修訂後由 Mac 住宅 IP 自動抓取課程列表頁
+         （設計文件 §14）；人工另存頁匯入保留為備援。
+Input:  預設（自動模式）：base.download(LIST_URL) 取得的課程列表頁 HTML。
+        備援（TWNA_FETCH_MODE=manual）：data/manual_twna.json（由 scripts/import_twna_page.py
+        另存頁匯入器或手動編輯填入），不發任何網路請求。
 Output: fetch() -> list[dict]；每筆事件經 base.make_event() 補齊 schema 預設值。
-        parse_saved_page(html) -> list[dict]：純函式，解析「維護者本人另存到本機的課程列表
-        HTML」，供 import_twna_page.py 與離線測試使用，同樣不發出任何網路請求。
+        parse_saved_page(html) -> list[dict]：純函式，解析課程列表頁 HTML（自動抓取與另存頁共用）。
 
 robots.txt 背景與決策（2026-07-10 實測 https://act.e-twna.org.tw/robots.txt）：
 ```
 User-agent: *
 Disallow: /
 ```
-全站對所有 UA 禁止，課程頁面本身雖公開（免登入即可瀏覽），但依本專案「新增來源前先看
-robots.txt，被明確禁止就不要爬」守則（見 README 爬蟲禮貌守則），本模組與其匯入器**絕不**
-對 twna 網站發出任何自動化請求。Lin 已決策的半自動工作流：
+全站對所有 UA 禁止，課程頁面本身公開（免登入即可瀏覽）。2026-07-10 決策為手動維護。
+2026-12-03 修訂（Lin 決策，見設計文件修訂記錄）：改為允許自動抓取，僅由 Mac 住宅 IP 執行，
+使用 config 中表明身分的專案 User-Agent、base.polite_delay() 的 1–2.5 秒隨機延遲；
+頻率由 scripts/local_update.py 控制（每週一次、同日成功不重抓）。robots.txt 自雲端無法
+重新驗證（DNS 可解析，HTTPS 連線逾時）。
 
-1. 維護者本人用瀏覽器開啟課程列表頁，手動「另存新檔」HTML 到本機（人類操作，非程式爬取）。
-2. `scripts/import_twna_page.py <另存的.html>` 讀取這份本機檔案，呼叫本模組的
-   parse_saved_page() 解析，與既有 data/manual_twna.json 合併去重後寫回。
-3. fetch() 一如既往只讀 data/manual_twna.json，完全不知道、也不需要知道資料是怎麼填進去的。
+執行環境護欄（設計文件 §5、方案 §6 合規邊界）：
+- 雲端不抓 twna：偵測到 GitHub Actions（環境變數 GITHUB_ACTIONS=true）時，自動模式直接
+  raise CloudFetchRefused，不發出任何請求；registry 記為 error、不刷新 last_success。
+  （正常情況雲端 workflow 只跑 cloud profile，根本不會載入本來源；這是第二道防線。）
+- 不使用 proxy、偽裝 UA、cookie 重放；不 verify=False。
 
-錯誤語意（刻意設計，呼應 registry 的「錯誤可見」原則）：
-- data/manual_twna.json 不存在 -> raise FileNotFoundError，registry 記為該來源 status=error。
-- JSON 語法壞掉 -> json.loads 原生 raise，同樣被 registry 接住記為 error。
-- events 欄位缺失 -> raise KeyError（視為結構壞掉，同上）。
-- 單筆事件缺必要欄位（date/title/url）-> raise ValueError，訊息含是第幾筆，方便 Lin 手動
-  編輯 JSON 時定位錯誤（比裸露的 TypeError 更好讀）。
-- events 為空清單是合法狀態（尚未填入資料），回傳空 list；registry 會標為 status=empty，
-  誠實呈現「這來源目前沒有資料」而非假裝抓取失敗。
+模式（環境變數 TWNA_FETCH_MODE）：
+- 未設定或 auto：自動抓取 LIST_URL → parse_saved_page()。
+- manual：備援，只讀 data/manual_twna.json（人工另存頁經 import_twna_page.py 匯入後使用）。
+- 其他值：raise ValueError（設定錯誤要可見，不默默退回某一模式）。
+
+錯誤語意（呼應 registry 的「錯誤可見」原則）：
+- 自動模式：網路／HTTP 錯誤由 base.download() raise → registry 記 error，status.compute()
+  保留舊 last_success，merge 保留舊事件（失敗不刷新、不清資料）。
+- 自動模式：頁面下載成功但解析出 0 筆 → 回傳空 list，registry 標 empty（不刷新 last_success）。
+  找不到 GridView 表格時另於 stderr 留痕，方便區分「真的沒課」與「頁面結構變了」。
+- 備援模式：data/manual_twna.json 不存在 -> FileNotFoundError；JSON 壞掉 -> JSONDecodeError；
+  缺 events 欄位 -> KeyError；單筆缺必要欄位 -> ValueError（含第幾筆）；events 為空 -> 空 list。
 - parse_saved_page() 單列缺日期或缺標題 -> 該列跳過並印 stderr 留痕（不 raise、不靜默），
   因為列表頁本身就會出現「規劃中、日期只標到月份」的合法但不完整資料列（實測 2 筆）。
 """
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -46,7 +55,7 @@ from scripts.sources import base
 ROOT = Path(__file__).resolve().parents[2]
 DATA_PATH = ROOT / "data" / "manual_twna.json"
 
-# 課程列表頁（維護者另存 HTML 的來源頁面）；GridView 逐列無可用 GET 詳情連結（標題是
+# 課程列表頁（自動抓取目標，也是備援另存 HTML 的來源頁面）；GridView 逐列無可用 GET 詳情連結（標題是
 # javascript:__doPostBack(...) postback），故每筆事件的 url 一律指回這個公開列表頁。
 LIST_URL = "https://www.act.e-twna.org.tw/ActSign/PUB/ActClass_List.aspx"
 
@@ -61,10 +70,11 @@ def _is_online(text: str) -> bool:
 
 
 def parse_saved_page(html: str) -> list[dict]:
-    """解析維護者手動另存的課程列表頁 HTML（GridView 表格），純函式、不連網。
+    """解析課程列表頁 HTML（GridView 表格），純函式、不連網。
 
-    頁面結構（2026-07-10 偵察期單次快取實測，見模組檔頭合規背景；本函式的輸入永遠是本機
-    檔案內容，不代表本函式本身會發出任何請求）：GridView id="ctl00_ContentPlaceHolder1_
+    輸入可以是 fetch_live() 下載的頁面，也可以是維護者另存的備援檔；本函式本身不發請求。
+    頁面結構（2026-07-10 偵察期單次快取實測；2026-12-03 起自動抓取沿用同一解析，
+    live 頁是否與另存頁同構須在 Mac 上首次實跑確認）：GridView id="ctl00_ContentPlaceHolder1_
     GridView1"，表頭依序為 辦理日期／活動名稱／活動場地／費用／開放可報名額／報名日期／
     報名／名單。以 <td data-th="..."> 屬性定位儲存格（比用欄位索引更不受版面微調影響）；
     儲存格內另有語意 id（如 ..._A_act_OpenDate、..._A_act_cName）可供人工核對，但不作為
@@ -126,7 +136,49 @@ def parse_saved_page(html: str) -> list[dict]:
     return events
 
 
+FETCH_MODE_ENV = "TWNA_FETCH_MODE"
+FETCH_MODES = ("auto", "manual")
+
+
+class CloudFetchRefused(RuntimeError):
+    """在 GitHub Actions 等雲端環境被要求自動抓取 twna 時 raise（合規邊界：twna 只在 Mac 抓）。"""
+
+
+def fetch_mode() -> str:
+    """讀 TWNA_FETCH_MODE；未設定為 auto。不認得的值 raise，避免設定打錯時默默換模式。"""
+    mode = os.environ.get(FETCH_MODE_ENV, "").strip().lower() or "auto"
+    if mode not in FETCH_MODES:
+        raise ValueError(f"{FETCH_MODE_ENV}={mode!r} 不是有效值（可用：{', '.join(FETCH_MODES)}）")
+    return mode
+
+
+def running_in_cloud() -> bool:
+    """是否在 GitHub Actions 上執行（GitHub 對所有 job 設 GITHUB_ACTIONS=true）。"""
+    return os.environ.get("GITHUB_ACTIONS", "").strip().lower() == "true"
+
+
 def fetch() -> list[dict]:
+    if fetch_mode() == "manual":
+        return fetch_manual()
+    return fetch_live()
+
+
+def fetch_live() -> list[dict]:
+    """自動模式：下載公開課程列表頁並解析。只允許在本機（Mac 住宅 IP）執行。"""
+    if running_in_cloud():
+        raise CloudFetchRefused("twna 僅允許由本機自動抓取，偵測到 GitHub Actions 環境，拒絕發出請求")
+    html = base.download(LIST_URL)
+    if BeautifulSoup(html, "html.parser").find("table", id=_GRID_ID) is None:
+        print(
+            f"[twna] 列表頁找不到 GridView（id={_GRID_ID}），解析為 0 筆；"
+            "可能是真的沒有課程，也可能是頁面改版或需要 postback",
+            file=sys.stderr,
+        )
+    return parse_saved_page(html)
+
+
+def fetch_manual() -> list[dict]:
+    """備援模式：只讀 data/manual_twna.json，不發任何網路請求。"""
     if not DATA_PATH.exists():
         raise FileNotFoundError(f"手動維護清單不存在，請先建立：{DATA_PATH}")
 

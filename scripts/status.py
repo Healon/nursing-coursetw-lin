@@ -1,6 +1,7 @@
 """Purpose: source-health tracking — build data/status.json and provide the CI gate (--check).
 Input:  本次爬取的逐來源 outcomes；既有 status.json（沿用 last_success）。
-Output: data/status.json；--check 只在「全部來源皆 error」（overall=down）時 exit 1。
+Output: data/status.json；--check 只在「全部來源皆 error」（overall=down）時 exit 1；
+        --attention 輸出 partial／down／筆數驟降的通知內文（update.yml 據此開 issue，不擋發布）。
 
 設計原則（錯誤可見性）：來源三態 ok／empty／error。empty（成功但 0 筆）是最危險的
 靜默失敗態，通常代表網站改版讓選擇器失效卻沒丟例外，因此照樣警示。
@@ -37,26 +38,36 @@ def finalize_outcomes(outcomes: dict[str, dict], survived_by_src: dict[str, int]
     - 有存活：status=ok，count=存活數；若存活 < 原始抓取數，於 message 記錄損耗筆數。
     - 抓到 >0 但存活 0：status=error（整批無效，通常是網站改版讓解析錯位）。
     - 本來就 0 筆：status=empty。
+    - parser 附註（outcome["notes"]，P2）一律接在 message 後面，不丟失（例如 critical 截斷筆數）。
     """
     result: dict[str, dict] = {}
     for code, oc in outcomes.items():
+        notes = [n for n in (oc.get("notes") or []) if n]
         if oc.get("status") == "error":
-            result[code] = dict(oc)
+            out = {k: v for k, v in oc.items() if k != "notes"}
+            out["message"] = _join_message(oc.get("message", ""), notes)
+            result[code] = out
             continue
         raw = int(oc.get("count", 0))
         survived = int(survived_by_src.get(code, 0))
         if survived > 0:
             message = "" if survived == raw else f"抓取 {raw} 筆，{survived} 筆通過驗證（{raw - survived} 筆格式不符已丟棄）"
-            result[code] = {"status": "ok", "count": survived, "message": message}
+            result[code] = {"status": "ok", "count": survived, "message": _join_message(message, notes)}
         elif raw > 0:
             result[code] = {
                 "status": "error",
                 "count": 0,
-                "message": f"抓取 {raw} 筆但全部無法通過欄位驗證，可能網站已改版",
+                "message": _join_message(f"抓取 {raw} 筆但全部無法通過欄位驗證，可能網站已改版", notes),
             }
         else:
-            result[code] = {"status": "empty", "count": 0, "message": oc.get("message", "")}
+            result[code] = {"status": "empty", "count": 0, "message": _join_message(oc.get("message", ""), notes)}
     return result
+
+
+def _join_message(message: str, notes: list[str]) -> str:
+    """把 parser 附註（P2：截斷筆數、結構正常無資料…）接在 message 後面，以全形分號分隔。"""
+    parts = [p for p in [message, *notes] if p]
+    return "；".join(parts)
 
 
 def compute(outcomes: dict[str, dict], previous: dict | None, *, now: dt.datetime | None = None) -> dict:
@@ -111,6 +122,35 @@ def check(status: dict) -> int:
     return 1 if status.get("overall", "down") == "down" else 0
 
 
+def attention_items(status: dict) -> list[str]:
+    """需要通知維護者的來源：status 非 ok，或 message 帶筆數驟降標記（ok 也算）。純函式，供測試。"""
+    from scripts.history import DROP_TAG
+
+    items: list[str] = []
+    for code, src in (status.get("sources") or {}).items():
+        state = src.get("status", "error")
+        message = src.get("message", "")
+        if state != "ok" or DROP_TAG in message:
+            label = cfg.SOURCES.get(code, {}).get("label", code)
+            last = src.get("last_success") or "從未"
+            detail = f"：{message}" if message else ""
+            items.append(f"- `{code}`（{label}）{state}，{src.get('count', 0)} 筆，最近成功 {last}{detail}")
+    return items
+
+
+def attention_report(status: dict) -> str:
+    """overall 非 ok 或有筆數驟降時回傳 Markdown 通知內文；一切正常回空字串。"""
+    items = attention_items(status)
+    if not items and status.get("overall") == "ok":
+        return ""
+    lines = [
+        f"來源健康：overall={status.get('overall', 'down')}（{status.get('generated', '')}）",
+        "",
+        *(items or ["- （無來源明細）"]),
+    ]
+    return "\n".join(lines) + "\n"
+
+
 def load() -> dict:
     if STATUS_PATH.exists():
         return json.loads(STATUS_PATH.read_text(encoding="utf-8"))
@@ -125,8 +165,17 @@ def save(status: dict) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Source health snapshot / CI gate")
     parser.add_argument("--check", action="store_true", help="overall=down 時 exit 1（供 GitHub Actions 亮紅用）")
+    parser.add_argument(
+        "--attention",
+        action="store_true",
+        help="輸出需通知的 Markdown 內文（partial／down／筆數驟降）；正常時不輸出。恆 exit 0",
+    )
     args = parser.parse_args()
     status = load()
+    if args.attention:
+        report = attention_report(status) if status else "data/status.json 不存在，視為 down\n"
+        print(report, end="")
+        return 0
     if args.check:
         if not status:
             print("[status] data/status.json 不存在，視為 down -> exit 1")

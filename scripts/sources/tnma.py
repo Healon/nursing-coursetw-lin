@@ -21,6 +21,18 @@ YYYY/M/D 樣式即可自然略過時間字串，不需特別切割。
 一律不開），故 credits 恆為空字典。ctext 依有無附件用不同措辭（審查判斷 2026-07-10）：
 有附件寫「積分與細節詳見簡章附件」（不寫死 PDF，因為附件格式不一），無附件寫「積分與細節
 請洽官方公告」──避免 url 指向列表頁時卻叫使用者去看不存在的簡章連結。
+
+2026-12-03 P2 改寫（Scrapling／lxml，表頭對欄）：status 歷史顯示本站 2026-08-19 還是 50 筆、
+08-20 起 HTTP 200 卻驟降為 0 筆（非逐日遞減），型態像改版／選擇器失效而非沒課；但本機
+（雲端 VM）連 tnma100.org.tw 逾時，live 偵察未取得頁面，原因待 Mac 上以
+scripts/smoke_test.py --sources tnma 驗收確認。為此改寫成不依賴舊假設的解析：
+- 改用 lxml 解析：未閉合的「課程表」<td> 會被 lxml 正確補閉合，每列得到 8 個直接 <td>，
+  不再需要 html.parser 的 recursive=False 技巧（舊 fixture 仍保留該缺陷以回歸測試）。
+- 欄位以「表頭文字」對位（活動名稱／辦理日期／活動地點／課程表…），不寫死欄序；
+  欄序調整或增刪欄位都還能解析。編號欄不再強制 T＋數字（改版若換編號格式不會整批消失），
+  只要有標題＋可解析日期即收錄，以編號（無編號時以 日期＋標題）去重。
+- 找不到含「活動名稱」「辦理日期」的表頭 → raise base.SourceStructureError（status=error），
+  表頭在但沒有資料列 → base.confirm_empty()；不再一律顯示成「抓取成功但 0 筆」。
 """
 from __future__ import annotations
 
@@ -32,17 +44,24 @@ from urllib.parse import urljoin
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from bs4 import BeautifulSoup
-
 from scripts.sources import base
 
 URL = "https://www.tnma100.org.tw/training/training02.asp"
 
-_CODE_RE = re.compile(r"^T\d+$")
 _DATE_RE = re.compile(r"(\d{4})/(\d{1,2})/(\d{1,2})")
 _ONLINE_RE = re.compile(r"線上|直播|視訊|遠距|webinar", re.IGNORECASE)
 _CTEXT_WITH_ATTACHMENT = "積分與細節詳見簡章附件"
 _CTEXT_NO_ATTACHMENT = "積分與細節請洽官方公告"
+
+# 表頭文字 → 欄位鍵（以「包含」比對，容許「活動名稱(主題)」之類的小改字）
+_HEADER_KEYS = {
+    "code": ("編號",),
+    "title": ("活動名稱", "課程名稱"),
+    "date": ("辦理日期", "活動日期", "上課日期"),
+    "location": ("活動地點", "上課地點", "地點"),
+    "attachments": ("課程表", "簡章", "附件"),
+}
+_REQUIRED_KEYS = ("title", "date")
 
 
 def _is_online(text: str) -> bool:
@@ -62,48 +81,82 @@ def _first_date_iso(cell_text: str) -> str | None:
         return None
 
 
-def parse(html: str) -> list[dict]:
-    """解析研習會活動報名表格；純函式、不連網。
+def _header_map(cells: list[str]) -> dict[str, int]:
+    """一列儲存格文字 → {欄位鍵: 欄位索引}；第一個命中的欄位勝出。"""
+    mapping: dict[str, int] = {}
+    for idx, text in enumerate(cells):
+        for key, words in _HEADER_KEYS.items():
+            if key not in mapping and any(w in text for w in words):
+                mapping[key] = idx
+                break
+    return mapping
 
-    見檔頭註解：td 只取直接子節點（recursive=False）是應對「課程表」欄未閉合 <td> 的必要
-    作法，勿改回預設遞迴搜尋。只保留第一欄符合「T 開頭＋數字」編號樣式的資料列，同編號重複
-    出現只留第一次（此頁實測沒有重複編號，此處僅為防禦）。
-    """
-    soup = BeautifulSoup(html, "html.parser")
+
+def _find_table(page) -> tuple[object, dict[str, int]] | None:
+    """找出含「活動名稱＋辦理日期」表頭的表格，回傳 (表頭列, 欄位對位)；找不到回 None。"""
+    for tr in page.css("tr"):
+        cells = [base.node_text(c) for c in tr.xpath("./td|./th")]
+        if not cells or len(cells) > 20:
+            continue
+        mapping = _header_map(cells)
+        if all(k in mapping for k in _REQUIRED_KEYS) and not _DATE_RE.search(" ".join(cells)):
+            return tr, mapping
+    return None
+
+
+def inspect_page(html: str) -> dict:
+    """結構摘要（純函式）：has_header 與欄位對位，供 fetch／smoke test 判定改版或真空。"""
+    found = _find_table(base.selector(html, URL))
+    return {"has_header": found is not None, "columns": found[1] if found else {}}
+
+
+def parse(html: str) -> list[dict]:
+    """解析研習會活動報名表格；純函式、不連網。找不到表頭時回空清單（判定交給 evaluate）。"""
+    page = base.selector(html, URL)
+    found = _find_table(page)
+    if found is None:
+        return []
+    header_tr, cols = found
+    table = header_tr.find_ancestor(lambda el: el.tag == "table")
+    rows = table.css("tr") if table is not None else page.css("tr")
+
+    def cell(tds, key):
+        idx = cols.get(key)
+        return tds[idx] if idx is not None and idx < len(tds) else None
+
     events: list[dict] = []
     seen: set[str] = set()
-    for tr in soup.find_all("tr"):
-        tds = tr.find_all("td", recursive=False)
-        if not tds:
+    for tr in rows:
+        tds = tr.xpath("./td")
+        if not tds or len(tds) <= max(cols[k] for k in _REQUIRED_KEYS):
             continue
-        code = " ".join(tds[0].get_text().split())
-        if not _CODE_RE.match(code) or code in seen:
+        code = base.node_text(cell(tds, "code"))
+        title = base.node_text(cell(tds, "title"))
+        if any(w == title for w in _HEADER_KEYS["title"]):
+            continue  # 表頭列本身
+        date_iso = _first_date_iso(base.node_text(cell(tds, "date")))
+        if date_iso is None or not title:
+            if code or title:
+                print(f"[tnma] 編號={code} 缺少可用日期或標題，已跳過：{title[:30]}", file=sys.stderr)
             continue
+        key = code or f"{date_iso}|{title}"
+        if key in seen:
+            continue
+        seen.add(key)
 
-        title = " ".join(tds[1].get_text().split()) if len(tds) > 1 else ""
-        date_cell = " ".join(tds[2].get_text(separator=" ").split()) if len(tds) > 2 else ""
-        location = " ".join(tds[3].get_text().split()) if len(tds) > 3 else ""
+        location = base.node_text(cell(tds, "location"))
         # 地點欄常拖一段「註：…」自由文字備註（繳費方式等），截掉：卡片顯示乾淨，
         # 也避免備註裡的「線上（匯款）」等字樣污染地區推斷（審查發現的誤判來源）
         location = re.split(r"\s*註[：:]", location, maxsplit=1)[0].strip()
 
-        date_iso = _first_date_iso(date_cell)
-        if date_iso is None or not title:
-            print(
-                f"[tnma] 編號={code} 缺少可用日期或標題，已跳過：{(title or date_cell)[:30]}",
-                file=sys.stderr,
-            )
-            continue
-        seen.add(code)
-
         url = URL
-        if len(tds) > 5:
-            attach_href = next(
-                (a["href"] for a in tds[5].find_all("a", href=True) if "/manager/upload/" in a["href"]),
-                None,
-            )
-            if attach_href:
-                url = urljoin(URL, attach_href)
+        attach_cell = cell(tds, "attachments")
+        scope = [attach_cell] if attach_cell is not None else tds
+        for node in scope:
+            hrefs = [str(h) for h in node.css('a[href*="/manager/upload/"]::attr(href)').getall()]
+            if hrefs:
+                url = urljoin(URL, hrefs[0])
+                break
 
         events.append(
             base.make_event(
@@ -122,6 +175,16 @@ def parse(html: str) -> list[dict]:
     return events
 
 
+def evaluate(html: str) -> list[dict]:
+    """parse＋結構判定（fetch 與 live smoke test 共用）：表頭不在 raise，表頭在但無資料列 confirm_empty。"""
+    if not inspect_page(html)["has_header"]:
+        raise base.SourceStructureError("找不到含「活動名稱／辦理日期」表頭的活動表格，可能網站改版")
+    events = parse(html)
+    if not events:
+        base.confirm_empty("活動表格表頭在，但沒有可解析的活動列")
+    return events
+
+
 def fetch() -> list[dict]:
     html = base.download(URL)
-    return parse(html)
+    return evaluate(html)
