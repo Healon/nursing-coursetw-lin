@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-12-30T16:00:17+08:00",
+  "generated": "2026-12-30T15:08:39+00:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
@@ -631,6 +631,19 @@
    "url": "https://college.itri.org.tw/Lesson/LessonData/7A15454A-8CE6-4E72-B0CE-194719BCBE04"
   },
   {
+   "date": "2027-03-09",
+   "title": "Claude 知識助手與任務協作",
+   "location": "新竹",
+   "credits": {},
+   "cat": "tech",
+   "src": "itri",
+   "online": false,
+   "ondemand": false,
+   "region": "north",
+   "ctext": "時數 6 小時",
+   "url": "https://college.itri.org.tw/Lesson/LessonData/285A01F2-BCB5-4EDE-80B6-553D27E37407"
+  },
+  {
    "date": "2027-03-11",
    "title": "Claude實戰班： 從自動化辦公到打造專屬AI工具",
    "location": "新竹",
@@ -733,6 +746,19 @@
    "region": "north",
    "ctext": "時數 12 小時",
    "url": "https://college.itri.org.tw/Lesson/LessonData/EA64B5A7-0741-46DB-8F0B-DC4E9DFAB26E"
+  },
+  {
+   "date": "2027-04-01",
+   "title": "企業私有 AI 助理建置實務：模型部署、知識庫與權限管理",
+   "location": "台北",
+   "credits": {},
+   "cat": "tech",
+   "src": "itri",
+   "online": false,
+   "ondemand": false,
+   "region": "north",
+   "ctext": "時數 6 小時",
+   "url": "https://college.itri.org.tw/Lesson/LessonData/A8D42BD2-907F-405C-94C5-A07D5F6B013A"
   }
  ]
 }
