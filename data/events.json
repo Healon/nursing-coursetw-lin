@@ -1,37 +1,9 @@
 {
  "meta": {
-  "generated": "2026-12-30T15:08:39+00:00",
+  "generated": "2026-12-31T16:00:15+08:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
-  {
-   "date": "2026-12-23",
-   "title": "※全人醫療與醫病溝通",
-   "location": "彰化基督教總院二期十一樓連瑪玉學術講堂",
-   "credits": {
-    "quality": 0.5
-   },
-   "cat": "admin",
-   "src": "ahqroc",
-   "online": false,
-   "ondemand": false,
-   "region": "central",
-   "ctext": "",
-   "url": "https://www.ahqroc.org.tw/ClassDetail.aspx?sid=B-20261223"
-  },
-  {
-   "date": "2026-12-23",
-   "title": "醫療科技與病人安全學習平台（ITPS）年終交流工作坊-「ITPS年終交流工作坊」",
-   "location": "醫策會701會議室",
-   "credits": {},
-   "cat": "tech",
-   "src": "jct",
-   "online": false,
-   "ondemand": false,
-   "region": "tbd",
-   "ctext": "本課程提供醫策會教育訓練時數、公務人員終身學習時數",
-   "url": "https://attend.jct.org.tw/activity/event_news_detail.php?arg=%2Fc72NJZe58iFu2m2XHYwJ1tzMeUYj0QgqROk7%2BjJ7a5tvlRscx5M5uWfILHo"
-  },
   {
    "date": "2026-12-28",
    "title": "115 年度病人安全管理制度及推動成果表揚計畫標竿分享暨頒獎典禮",
