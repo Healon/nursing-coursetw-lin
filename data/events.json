@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-12-31T21:08:08+08:00",
+  "generated": "2026-12-31T15:16:58+00:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
@@ -642,6 +642,19 @@
    "url": "https://college.itri.org.tw/Lesson/LessonData/15284660-F94B-4E35-9B59-3FF96AD79C81"
   },
   {
+   "date": "2027-03-12",
+   "title": "AI應用規劃師初級能力培訓班",
+   "location": "台北",
+   "credits": {},
+   "cat": "tech",
+   "src": "itri",
+   "online": false,
+   "ondemand": false,
+   "region": "north",
+   "ctext": "時數 14.5 小時",
+   "url": "https://college.itri.org.tw/Lesson/LessonData/FC4FDEA3-5465-4D75-84EB-8BD73DB75D3F"
+  },
+  {
    "date": "2027-03-16",
    "title": "AI Agent 競品與技術分析實戰班(新竹班)",
    "location": "新竹",
@@ -666,6 +679,19 @@
    "region": "north",
    "ctext": "時數 6 小時",
    "url": "https://college.itri.org.tw/Lesson/LessonData/1A472C25-C85A-4BC3-99FA-9D5F3768DBAE"
+  },
+  {
+   "date": "2027-03-23",
+   "title": "AI Agent 工作流拆解與跨部門作業自動化實作",
+   "location": "新竹",
+   "credits": {},
+   "cat": "tech",
+   "src": "itri",
+   "online": false,
+   "ondemand": false,
+   "region": "north",
+   "ctext": "時數 12 小時",
+   "url": "https://college.itri.org.tw/Lesson/LessonData/86D8C180-6321-4585-83B9-2AC4BD1DC6AB"
   },
   {
    "date": "2027-03-23",
