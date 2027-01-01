@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-12-31T15:16:58+00:00",
+  "generated": "2027-01-01T15:49:12+00:00",
   "disclaimer": "本站為個人維護的非官方彙整頁，活動資訊以各學會官方網站公告為準；活動內容著作權歸各主辦單位所有。"
  },
  "events": [
@@ -302,6 +302,21 @@
    "region": "south",
    "ctext": "時數 18 小時",
    "url": "https://college.itri.org.tw/Lesson/LessonData/E758BCCB-07A2-423C-BBAD-DCF8DE670197"
+  },
+  {
+   "date": "2027-01-20",
+   "title": "「護理勞動相關法令與職場案例分析」研討會 -",
+   "location": "臺北市立聯合醫院萬華辦公室國際會議廳",
+   "credits": {
+    "law": 3.4
+   },
+   "cat": "clinical",
+   "src": "nuna",
+   "online": false,
+   "ondemand": false,
+   "region": "north",
+   "ctext": "",
+   "url": "https://www.nurse.org.tw/publicUI/D/D101.aspx"
   },
   {
    "date": "2027-01-20",
